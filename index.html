@@ -477,9 +477,9 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
   .closing svg.mark { width:72px; height:72px; margin-bottom:20px; filter:drop-shadow(0 16px 30px color-mix(in srgb, var(--f2) 35%, transparent)); }
 
   footer { border-top:1px solid var(--line); margin-top:120px; padding:28px 0 44px; color:var(--muted); font-size:14px;
-    display:flex; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; }
-  footer p { margin:0; max-width:560px; text-wrap:balance; }
-  @media (min-width:900px) { footer { display:grid; grid-template-columns:1fr minmax(0,400px) 1fr; align-items:start; } footer > span { white-space:nowrap; } footer p { text-align:center; } footer > a:last-child { justify-self:end; } } /* the note sits in the true middle */
+    display:flex; justify-content:space-between; align-items:center; gap:20px 24px; flex-wrap:wrap; }
+  footer > a:last-child img { display:block; }
+  footer p { order:3; flex-basis:100%; max-width:720px; margin:0; font-size:13px; line-height:1.5; text-wrap:balance; } /* the note runs full width below name and badge */
   footer a { color:var(--fg); }
   footer .mx { display:inline-block; vertical-align:-6px; margin-inline-end:10px; color:var(--fg); }
   footer .mx svg { width:31px; height:22px; display:block; }
