@@ -14,7 +14,7 @@
  "firstopen.3": "Přetáhni Featherview do Aplikací a pak jednou vlož tohle do Terminálu. Funguje na každém účtu, správcovském i jiném.",
  "firstopen.5": "Správce? Funguje i Nastavení systému › Soukromí a zabezpečení › Přesto otevřít.",
  "firstopen.6": "Nebo nainstaluj přes Homebrew, který ho otevře rovnou:",
- "firstopen.8": "Proč ten krok navíc? Featherview vzniká ve volném čase a rozdáváme ho zdarma. Aby ho macOS otevřel rovnou, musí ho Apple notarizovat, a to stojí $99 ročně. Zatím je pokryto <span data-keep=\"\">0</span> z 99. Pokud ti Featherview přijde užitečný, příspěvek na ten poplatek by pro nás hodně znamenal, i kdyby šlo jen o jednorázových $5. Jakmile bude poplatek zaplacen, tenhle krok zmizí pro všechny. Děkujeme, že ho zkoušíš, ať už přispěješ, nebo ne.",
+ "firstopen.8": "Proč ten krok navíc? Featherview vzniká ve volném čase a rozdávám ho zdarma. Aby ho macOS otevřel rovnou, musí ho Apple notarizovat, a to stojí 99 € / $99 ročně. Zatím je pokryto <span data-keep=\"\"></span> z 99. Pokud ti Featherview přijde k užitku, budu rád za příspěvek na tenhle poplatek, klidně jednorázové 5 €. A jakmile bude zaplaceno, tenhle krok zmizí pro všechny. Děkuju, že ho zkoušíš, ať tak či tak.",
  "firstopen.9": "Pomoz zaplatit poplatek",
  "firstopen.10": "Pro firmy: zaplať rok předem a tvoje logo s odkazem se na rok objeví v okně O aplikaci Featherview, na týchto stránkách i v poznámkách ke každému vydání. Jen logo a odkaz: do aplikace se nikdy nedostane žádný kód, SDK ani sledování. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Sponzoruj notarizaci</a>",
  "info.1": "Histogram",

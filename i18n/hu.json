@@ -14,7 +14,7 @@
  "firstopen.3": "Húzd a Featherview-t az Alkalmazások mappába, aztán illeszd be ezt egyszer a Terminálba. Rendszergazdai és normál felhasználói fiókkal is működik.",
  "firstopen.5": "Rendszergazda vagy? A Rendszerbeállítások › Adatvédelem és biztonság › Megnyitás mindenképp is megteszi.",
  "firstopen.6": "Vagy telepítsd Homebrew-val, ami rögtön meg is nyitja:",
- "firstopen.8": "Miért a plusz lépés? A Featherview szabadidőben készül, és ingyen adjuk. Ahhoz, hogy a macOS rögtön megnyissa, az Apple-nek hitelesítenie kell, ez pedig évi 99 $-ba kerül. Eddig a 99-ből <span data-keep=\"\">0</span> jött össze. Ha hasznos neked a Featherview, sokat jelentene egy kis hozzájárulás a díjhoz, akár egyszeri 5 dollárral is, és ha összejön a díj, ez a lépés mindenkinél megszűnik. Köszönjük, hogy kipróbálod, így is, úgy is.",
+ "firstopen.8": "Miért ez az extra lépés? A Featherviewt a szabadidőmben készítem, és ingyen adom. Hogy a macOS azonnal megnyissa, az Apple-nek notarizálnia kell, ez pedig évi 99 €-ba kerül. Eddig <span data-keep=\"\"></span> van meg a 99 €-ból. Ha hasznosnak találod a Featherviewt, nagyon sokat jelentene egy kis hozzájárulás a díjhoz, akár egyetlen 5 € is, és amint kifizetjük, ez a lépés mindenkinek megszűnik. Köszönöm, hogy így is kipróbálod.",
  "firstopen.9": "Segíts kifizetni a díjat",
  "firstopen.10": "Cégeknek: fizessétek ki az évet egy összegben, és a logótok meg a linketek egy évig ott lesz a Featherview névjegyablakában, ezen az oldalon és minden kiadás változásnaplójában. Csak logó és link: kód, SDK vagy nyomkövetés soha nem kerül az appba. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Támogassátok a közjegyzőt (notarizálást)</a>",
  "info.1": "Hisztogram",

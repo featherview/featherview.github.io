@@ -14,7 +14,7 @@
  "firstopen.3": "把 Featherview 拖到“应用程序”，然后在终端里粘贴下面这行，只需一次。任何账户都行，管理员与否都一样。",
  "firstopen.5": "是管理员？系统设置 › 隐私与安全性 › 仍要打开，同样可行。",
  "firstopen.6": "或者用 Homebrew 安装，装好即开：",
- "firstopen.8": "为什么多这一步？Featherview 是我们用业余时间做的，免费送给大家。要让 macOS 一打开就放行，得请 Apple 公证，而这每年要 $99。目前已凑到 <span data-keep=\"\">0</span> / $99。如果 Featherview 对你有点用，想请你帮忙分担这笔费用，哪怕一次 $5，我们也万分感激；凑够之后，所有人就都不再需要这一步。无论如何，谢谢你来试用。",
+ "firstopen.8": "为什么要多这一步?因为 Featherview 是我用业余时间做的,还免费送给大家。想让 macOS 直接打开它,就得让 Apple 公证,而这每年要花 $99。目前已经凑到 <span data-keep=\"\"></span> / $99。如果 Featherview 对你有用,欢迎帮我分担一点这笔费用,哪怕只是一次性的 $5,我都会非常感激。等费用凑齐,这一步就会对所有人消失。不管怎样,谢谢你来试用。",
  "firstopen.9": "帮忙支付费用",
  "firstopen.10": "企业用户：一次付清全年费用，您的 logo 和链接就会在一年内出现在 Featherview 的“关于”窗口、本页面，以及每个版本的更新说明里。只有 logo 和链接：App 里绝不会混进任何代码、SDK 或跟踪。<a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">赞助公证费用</a>",
  "info.1": "直方图",

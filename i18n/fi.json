@@ -14,7 +14,7 @@
  "firstopen.3": "Vedä Featherview Ohjelmat-kansioon ja liitä tämä kerran Päätteeseen. Toimii millä tahansa tilillä riippumatta siitä, onko tilillä ylläpitäjän oikeudet.",
  "firstopen.5": "Ylläpitäjä? Myös Järjestelmäasetukset › Tietosuoja ja suojaus › Avaa silti käy.",
  "firstopen.6": "Tai asenna Homebrew’lla, joka avaa sen heti:",
- "firstopen.8": "Miksi ylimääräinen vaihe? Featherview tehdään vapaa-ajalla ja jaetaan ilmaiseksi. Jotta macOS avaisi sen suoraan, Applen pitää todistaa se oikeaksi, ja se maksaa 99 € vuodessa. Toistaiseksi on katettu <span data-keep=\"\">0</span> / 99 €. Jos Featherview osoittautuu sinulle hyödylliseksi, pieni panos maksuun merkitsisi paljon, vaikka vain 5 € kerran, ja kun maksu on hoidettu, tämä vaihe poistuu kaikilta. Kiitos, että kokeilet joka tapauksessa.",
+ "firstopen.8": "Miksi ylimääräinen askel? Featherview on tehty vapaa-ajalla ja jaetaan ilmaiseksi. Jotta macOS avaa sen suoraan, Applen täytyy notarisoida se, ja se maksaa 99 € joka vuosi. Toistaiseksi <span data-keep=\"\"></span> / 99 € on koossa. Jos Featherview osoittautuu sinulle hyödylliseksi, osallistuminen maksuun merkitsisi paljon, vaikka vain 5 € kerran. Kun maksu on hoidettu, tämä askel poistuu kaikilta. Kiitos, että kokeilit joka tapauksessa.",
  "firstopen.9": "Auta maksamaan vuosimaksu",
  "firstopen.10": "Yrityksille: maksa vuosi kerralla, niin logosi ja linkkisi näkyvät Featherviewin Tietoja-ikkunassa, tällä sivulla ja jokaisen julkaisun julkaisutiedoissa vuoden ajan. Vain logo ja linkki: sovellukseen ei koskaan tule koodia, SDK:ta eikä seurantaa. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Sponsoroi notarisointia</a>",
  "info.1": "Histogrammi",
