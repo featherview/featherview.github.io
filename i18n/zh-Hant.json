@@ -14,7 +14,7 @@
  "firstopen.3": "把 Featherview 拖進「應用程式」，再把這行貼到「終端機」執行一次。任何帳號都適用，管理者與否皆可。",
  "firstopen.5": "是管理者？「系統設定」›「隱私權與安全性」›「強制打開」也行。",
  "firstopen.6": "或用 Homebrew 安裝，裝完直接打開：",
- "firstopen.8": "為什麼要多這一步?因為 Featherview 是我利用業餘時間做的,而且免費送給大家。要讓 macOS 一打開就能用,Apple 必須先幫它公證,而這每年要花 $99。目前已經籌到 <span data-keep=\"\"></span>(目標 99)。如果 Featherview 對你有幫助,歡迎幫忙分擔一點這筆費用,哪怕只是一次 $5,我都會非常感激。費用湊齊的那天,這一步就會對所有人消失。不管怎樣,謝謝你願意試試看。",
+ "firstopen.8": "為什麼多這一步？Featherview 是我利用業餘時間做的，免費送給大家。要讓 macOS 直接打開它，必須先通過 Apple 驗證，而這每年要 $99。目前已湊到 <span data-keep=\"\">0</span> / 99。如果 Featherview 對你有幫助，歡迎出一份力，一次 $5 也很感謝；費用付清後，所有人都不必再做這一步。不管怎樣，都謝謝你試用。",
  "firstopen.9": "協助支付費用",
  "firstopen.10": "企業專屬方案：一次付清一年費用，您的標誌與連結就會出現在 Featherview 的「關於」視窗、本頁面，以及一年內每一版的發行說明裡。只有標誌與連結：App 裡絕不會放進任何程式碼、SDK 或追蹤程式。<a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">贊助公證費用</a>",
  "info.1": "直方圖",

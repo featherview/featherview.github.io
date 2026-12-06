@@ -14,7 +14,7 @@
  "firstopen.3": "Kéo Featherview vào thư mục Ứng dụng, rồi dán dòng này vào Terminal một lần. Tài khoản nào cũng được, quản trị viên hay không.",
  "firstopen.5": "Là quản trị viên? Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật › Vẫn mở cũng được.",
  "firstopen.6": "Hoặc cài bằng Homebrew, mở được ngay:",
- "firstopen.8": "Sao lại thêm một bước? Featherview được mình làm vào thời gian rảnh và tặng miễn phí. Để macOS mở thẳng được ứng dụng, Apple phải công chứng (notarize) nó, và khoản đó tốn $99 mỗi năm. Đến giờ đã gom được <span data-keep=\"\"></span> trên 99. Nếu thấy Featherview dùng được, bạn góp một chút vào khoản phí này thì mình quý lắm, dù chỉ $5 một lần. Khi phí đã đủ, bước này sẽ biến mất với tất cả mọi người. Dù thế nào, cảm ơn bạn đã dùng thử.",
+ "firstopen.8": "Sao lại thêm một bước? Featherview được làm vào thời gian rảnh của tôi và tặng miễn phí. Để macOS mở ứng dụng ngay, Apple phải xác thực ứng dụng, và việc đó tốn $99 mỗi năm. Đến giờ đã gom được <span data-keep=\"\">0</span> trên $99. Nếu Featherview giúp ích được cho bạn, một chút đóng góp vào khoản phí này sẽ rất có ý nghĩa, dù chỉ $5 một lần. Khi đóng đủ phí, mọi người sẽ không còn phải thực hiện bước này. Dù thế nào, cảm ơn bạn đã dùng thử.",
  "firstopen.9": "Góp phần trả phí",
  "firstopen.10": "Dành cho doanh nghiệp: trả trọn một năm một lần, logo và liên kết của bạn sẽ xuất hiện trong cửa sổ About của Featherview, trên trang này và trong ghi chú của mọi bản phát hành suốt một năm. Chỉ logo và liên kết thôi: không có mã, SDK hay công cụ theo dõi nào được đưa vào ứng dụng, bao giờ cũng vậy. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Tài trợ khoản phí notarization</a>",
  "info.1": "Biểu đồ tần suất",
