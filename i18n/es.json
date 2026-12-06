@@ -16,6 +16,7 @@
  "firstopen.6": "O instálalo con Homebrew, que lo abre a la primera:",
  "firstopen.8": "¿Por qué el paso extra? Featherview se hace en ratos libres y se regala. Para que macOS lo abra a la primera, Apple tiene que notarizarlo, y eso cuesta 99 € al año. De momento hay <span data-keep=\"\">0</span> de 99 € cubiertos. Si Featherview te resulta útil, una aportación a esa cuota nos haría mucha ilusión, aunque sean 5 € una sola vez, y cuando la cuota esté pagada este paso desaparece para todos. Gracias por probarlo, de todos modos.",
  "firstopen.9": "Ayuda a pagar la cuota",
+ "firstopen.10": "Para empresas: paga el año de una sola vez y tu logo y tu enlace aparecerán durante un año en la ventana «Acerca de» de Featherview, en esta página y en las notas de cada versión. Solo logo y enlace: ni código, ni SDK, ni rastreadores entran jamás en la app. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Patrocina la notarización</a>",
  "info.1": "Histograma",
  "mode.1": "Luminancia",
  "mode.2": "RGB",

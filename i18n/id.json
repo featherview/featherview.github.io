@@ -16,6 +16,7 @@
  "firstopen.6": "Atau pasang lewat Homebrew, yang langsung membukanya:",
  "firstopen.8": "Kenapa ada langkah tambahan? Featherview dibuat di waktu luang dan dibagikan gratis. Agar macOS mau langsung membukanya, Apple harus melakukan notarisasi, dan itu memakan biaya $99 setiap tahun. Sejauh ini <span data-keep=\"\">0</span> dari $99 sudah terkumpul. Kalau Featherview berguna buatmu, urunan untuk biaya itu akan sangat berarti, $5 sekali saja pun jadi, dan begitu biayanya lunas, langkah ini hilang untuk semua orang. Terima kasih sudah mencoba, apa pun pilihanmu.",
  "firstopen.9": "Bantu Bayar Biayanya",
+ "firstopen.10": "Untuk perusahaan: bayar setahun sekaligus, dan logo serta tautan Anda tampil di jendela Tentang Featherview, di halaman ini, dan di catatan rilis setiap versi selama setahun. Hanya logo dan tautan: tidak ada kode, SDK, atau pelacakan yang masuk ke dalam app. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Sponsori notarisasinya</a>",
  "info.1": "Histogram",
  "mode.1": "Luminans",
  "mode.2": "RGB",

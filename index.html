@@ -166,6 +166,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
     background:color-mix(in srgb, var(--warm) 9%, transparent); border:1px solid color-mix(in srgb, var(--warm) 35%, transparent); }
   .ask p { flex:1 1 320px; }
   .ask .btn { padding:9px 16px; font-size:14px; }
+  .ask .co { flex-basis:100%; font-size:13px; color:var(--muted); }
 
   /* the viewer window, drawn in the app's own look (docs/DESIGN.md): canvas edge to edge, Liquid Glass toolbar groups at both edges, status strip at the bottom */
   .demo { margin:64px auto 0; max-width:960px; }
@@ -588,6 +589,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
       <div class="ask">
         <p data-i18n="firstopen.8">Why the extra step? Featherview is made in our spare time and given away for free. For macOS to open it straight away, Apple has to notarize it, and that costs 99&nbsp;€ / $99 every year. So far <span data-keep>0</span> of 99 are covered. If Featherview turns out useful to you, a contribution towards that fee would mean a lot, even $5 once, and when the fee is paid this step goes away for everyone. Thank you for trying it either way.</p>
         <a data-i18n="firstopen.9" class="btn" href="https://github.com/sponsors/mynetx">Help pay the fee</a>
+        <p data-i18n="firstopen.10" class="co">For companies: pay the year in one go and your logo and link appear in Featherview's About window, on this page and in every release's notes for a year. Logo and link only: no code, SDK or tracking ever goes into the app. <a href="https://github.com/sponsors/mynetx?frequency=one-time">Sponsor the notarization</a></p>
       </div>
     </section>
 

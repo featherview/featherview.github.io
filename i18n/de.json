@@ -16,6 +16,7 @@
  "firstopen.6": "Oder per Homebrew installieren, dann öffnet es sich sofort:",
  "firstopen.8": "Wozu der Extraschritt? Featherview entsteht in unserer Freizeit und ist kostenlos. Damit macOS es direkt öffnet, muss Apple es notarisieren, und das kostet jedes Jahr 99 €. Bisher sind <span data-keep=\"\">0</span> von 99 € zusammen. Wenn dir Featherview gefällt, hilft jeder Beitrag zu dieser Gebühr, schon einmalig 5 €. Sobald sie bezahlt ist, fällt dieser Schritt für alle weg. Danke, dass du es ausprobierst, so oder so.",
  "firstopen.9": "Hilf, die Gebühr zu bezahlen",
+ "firstopen.10": "Für Unternehmen: Zahlt das Jahr auf einmal, und euer Logo samt Link erscheint ein Jahr lang im Info-Fenster von Featherview, auf dieser Seite und in den Notizen jedes Releases. Nur Logo und Link: Code, SDKs oder Tracking landen nie in der App. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Die Notarisierung sponsern</a>",
  "info.1": "Histogramm",
  "mode.1": "Luminanz",
  "mode.2": "RGB",
