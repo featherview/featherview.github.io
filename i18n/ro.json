@@ -16,7 +16,7 @@
  "firstopen.6": "Sau instalează cu Homebrew, care îl deschide pe loc:",
  "firstopen.8": "De ce acest pas în plus? Featherview e făcut în timpul meu liber și dat gratis. Ca macOS să îl deschidă direct, Apple trebuie să îl notarizeze, iar asta costă $99 pe an. Până acum sunt acoperite <span data-keep=\"\">0</span> din $99. Dacă Featherview îți e de folos, o contribuție la taxa asta ar însemna enorm, chiar și $5 o dată, iar când taxa e plătită, pasul dispare pentru toată lumea. Mulțumesc oricum că l-ai încercat.",
  "firstopen.9": "Ajută la plata taxei",
- "firstopen.10": "Pentru companii: plătești anul dintr-o singură mișcare, iar logo-ul și linkul tău apar în fereastra „Despre” din Featherview, pe această pagină și în notele fiecărei versiuni, un an întreg. Doar logo și link: niciun cod, SDK sau tracker nu intră vreodată în aplicație. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Sponsorizează notarizarea</a>",
+ "firstopen.10": "Pentru companii: plătești anul dintr-o dată și, după ce ne înțelegem prin e-mail, logo-ul și linkul tău apar un an întreg în fereastra „Despre” din Featherview, pe această pagină și în notele fiecărei versiuni. Doar logo și link: în aplicație nu intră niciodată cod, SDK sau urmărire. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Sponsorizează notarizarea</a>",
  "info.1": "Histogramă",
  "mode.1": "Luminanță",
  "mode.2": "RGB",
