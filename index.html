@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Language: this session's choice, else the browser's. Other languages load i18n/<lang>.json; the page stays hidden until it is applied (1.5 s at most). */
-(()=>{const L=["en","id","ms","ca","cs","da","de","es","fr","it","hu","nl","pl","pt-BR","ro","fi","sv","vi","tr","el","ru","uk","he","ar","hi","th","ko","ja","zh-Hans","zh-Hant"],h=document.documentElement;let l;try{l=sessionStorage.getItem("fv-lang")}catch(e){}
-if(!L.includes(l)){l="en";for(const b of navigator.languages||[navigator.language]){const x=b.toLowerCase(),p=x.split("-")[0];const m=p==="zh"?(/hant|tw|hk|mo/.test(x)?"zh-Hant":"zh-Hans"):p==="pt"?"pt-BR":L.find(c=>c.toLowerCase()===x)||L.find(c=>c.split("-")[0]===p);if(m){l=m;break}}}
+<script>/* Language: the visitor's choice in the picker (kept), else the browser's; English in Nigeria (by browser region or time zone, read locally) starts in Pidgin. Other languages load i18n/<lang>.json; the page stays hidden until it is applied (1.5 s at most). */
+(()=>{const L=["en","id","ms","ca","cs","da","de","es","fr","it","hu","nl","pcm","pl","pt-BR","ro","fi","sv","vi","tr","el","ru","uk","he","ar","hi","th","ko","ja","zh-Hans","zh-Hant"],h=document.documentElement;let l;try{l=localStorage.getItem("fv-lang")}catch(e){}
+if(!L.includes(l)){l="en";for(const b of navigator.languages||[navigator.language]){const x=b.toLowerCase(),p=x.split("-")[0];const m=p==="zh"?(/hant|tw|hk|mo/.test(x)?"zh-Hant":"zh-Hans"):p==="pt"?"pt-BR":L.find(c=>c.toLowerCase()===x)||L.find(c=>c.split("-")[0]===p);if(m){l=m;break}}let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}if(l==="en"&&((navigator.languages||[]).some(b=>/^en-ng$/i.test(b))||z==="Africa/Lagos"))l="pcm"}
 window.fvLang=l;window.fvDict=null;if(l==="en"){window.fvReady=Promise.resolve();return}
 h.classList.add("i18n");const show=()=>h.classList.remove("i18n");setTimeout(show,1500);
 window.fvReady=fetch("i18n/"+l+".json").then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){window.fvDict=d;h.lang=l;if(l==="ar"||l==="he")h.dir="rtl";fvApply(d)}show()})})();
@@ -564,12 +564,12 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
   <nav data-i18n-attr="page.1" aria-label="Main">
     <a data-i18n="page.2" class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon"/></svg>Featherview</a>
     <div class="end"><div class="links"><a data-i18n="page.3" href="#keyboard">Keys</a><a data-i18n="page.4" href="#formats">Formats</a><a data-i18n="page.5" href="#batch">Batch</a><a data-i18n="page.6" href="https://github.com/featherview/featherview">GitHub</a></div>
-    <label class="lang"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.7 2.7 3.8 2.7 6.2S9.8 12.5 8 14.2C6.2 12.5 5.3 10.4 5.3 8S6.2 3.5 8 1.8z"/></svg><span id="langname" translate="no">English</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="hu" lang="hu">Magyar</option><option value="nl" lang="nl">Nederlands</option><option value="pl" lang="pl">Polski</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="he" lang="he">עברית</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="th" lang="th">ไทย</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select></label></div>
+    <label class="lang"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.7 2.7 3.8 2.7 6.2S9.8 12.5 8 14.2C6.2 12.5 5.3 10.4 5.3 8S6.2 3.5 8 1.8z"/></svg><span id="langname" translate="no">English</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="hu" lang="hu">Magyar</option><option value="nl" lang="nl">Nederlands</option><option value="pcm" lang="pcm">Pidgin (West Africa)</option><option value="pl" lang="pl">Polski</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="he" lang="he">עברית</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="th" lang="th">ไทย</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select></label></div>
   </nav>
 
   <main>
   <header class="hero">
-    <h1 data-i18n="page.7">Photos at the <em class="grad">speed&nbsp;of</em>&nbsp;<button class="hk" data-k="ArrowRight" aria-label="Next image in the demo">→</button></h1>
+    <h1 data-i18n="page.7">Photos at&nbsp;the <em class="grad">speed&nbsp;of</em>&nbsp;<button class="hk" data-k="ArrowRight" aria-label="Next image in the demo">→</button></h1>
     <p data-i18n="page.8" class="lead">Double-click a photo, press →. Preview stays on that one photo; Featherview goes through the whole folder, about 20&nbsp;ms a photo. A free, open-source image viewer for the Mac: toss the rejects, batch-convert the keepers.</p>
     <div class="cta">
       <a class="btn primary" id="dl" href="https://github.com/featherview/featherview/releases/download/v0.14.0/Featherview-0.14.0.dmg"><span data-i18n="download">Download <span id="dlv" translate="no" data-keep>0.14.0</span></span></a>
@@ -580,7 +580,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
     <dialog class="first" id="firstopen" aria-labelledby="firsthead">
       <div class="first-head">
         <svg class="app" aria-hidden="true"><use href="#icon"/></svg>
-        <h2 data-i18n="firstopen.1" id="firsthead">Opening it the first time</h2>
+        <h2 data-i18n="firstopen.1" id="firsthead">Opening it&nbsp;the&nbsp;first time</h2>
         <button data-i18n-attr="firstopen.2" type="button" class="x" id="firstclose" aria-label="Close"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
       </div>
       <div class="tabs" role="tablist">
@@ -667,7 +667,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 
   <section id="preview" class="center" aria-labelledby="h-preview">
     <p data-i18n="preview.1" class="eyebrow">next photo</p>
-    <h2 data-i18n="preview.2" id="h-preview">Double-click a photo, press →. <span class="grad">Only one of them moves on.</span></h2>
+    <h2 data-i18n="preview.2" id="h-preview">Double-click a&nbsp;photo, press →. <span class="grad">Only one of&nbsp;them moves on.</span></h2>
     <p data-i18n="preview.3" class="sub">Preview shows the photo you opened and nothing else; to see the rest you go back to Finder, select them all and open them together. Featherview opens the whole folder with the first photo: → for the next, ← for the previous, about 20&nbsp;ms each.</p>
     <figure class="hubble">
       <video data-i18n-attr="preview.4" id="vspreview" class="wide" src="vs-preview.mp4" poster="vs-preview.webp" muted loop playsinline preload="none" aria-label="Screen recording: the same photo open in Preview and in Featherview. The right arrow key is pressed six times in Preview, which stays on the first photo, then in Featherview, which shows all 18 photos of the folder in turn"><track kind="captions" src="vs-preview.vtt" srclang="en" label="English"></video>
@@ -677,7 +677,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 
   <section id="speed" class="center" aria-labelledby="h-speed">
     <p data-i18n="speed.1" class="eyebrow">speed</p>
-    <h2 data-i18n="speed.2" id="h-speed">We looked for a loading spinner. <span class="grad">There isn’t one.</span></h2>
+    <h2 data-i18n="speed.2" id="h-speed">We looked for&nbsp;a&nbsp;loading spinner. <span class="grad">There isn’t one.</span></h2>
     <p data-i18n="speed.3" class="sub">The next photo is ready before you ask for it. Huge folders open without the window freezing. You stop waiting and just look.</p>
     <div data-i18n-attr="speed.4" class="snap" aria-label="Pressing the right arrow key: the next photo is simply there">
       <button data-i18n-attr="speed.5" class="hk" id="snapkey" aria-label="Show the next photo">→</button>
@@ -690,7 +690,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 
   <section id="huge" class="center" aria-labelledby="h-huge">
     <p data-i18n="huge.1" class="eyebrow">huge pictures</p>
-    <h2 data-i18n="huge.2" id="h-huge">A 4.6 GB Photoshop file. <span class="grad">Opened by double-click.</span></h2>
+    <h2 data-i18n="huge.2" id="h-huge">A&nbsp;4.6 GB Photoshop file. <span class="grad">Opened by double-click.</span></h2>
     <p data-i18n="huge.3" class="sub">Hubble’s Andromeda mosaic, 69,536 × 22,230 pixels in one file. Featherview shows all of it about two seconds after the double-click, app launch included, then decodes only the part you look at.</p>
     <figure class="hubble">
       <video data-i18n-attr="huge.4" id="hubble" src="hubble.mp4" poster="hubble.webp" muted loop playsinline preload="none" aria-label="Screen recording: the 4.6 GB file is double-clicked in Finder, opens in Featherview, is zoomed to 100 % and panned"><track kind="captions" src="hubble.vtt" srclang="en" label="English"></video>
@@ -705,7 +705,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 
   <section id="features" aria-labelledby="h-features">
     <p data-i18n="features.1" class="eyebrow">the viewer</p>
-    <h2 data-i18n="features.2" id="h-features">Everything you need to sort a folder of photos. Nothing in the way.</h2>
+    <h2 data-i18n="features.2" id="h-features">Everything you need to&nbsp;sort a&nbsp;folder of&nbsp;photos. Nothing in&nbsp;the&nbsp;way.</h2>
     <p data-i18n="features.3" class="sub">One window, the picture edge to edge, and your keyboard. Panels appear only when you ask.</p>
     <div class="grid">
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
@@ -715,11 +715,11 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
         <h3 data-i18n="features.8">Rotation without regret</h3><p data-i18n="features.9">R and L turn JPEG, HEIC and TIFF without touching a single pixel.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
-        <h3 data-i18n="features.10">Hard to break</h3><p data-i18n="features.11">Delete goes to the Trash. Batch output never overwrites. One broken file never stops the show.</p></div>
+        <h3 data-i18n="features.10">Hard to&nbsp;break</h3><p data-i18n="features.11">Delete goes to the Trash. Batch output never overwrites. One broken file never stops the show.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></div>
-        <h3 data-i18n="features.12">Nosy, on request</h3><p data-i18n="features.13">Press I for the histogram, the camera and exposure, and where the shot was taken, in your language and worked out on your Mac, with nothing sent anywhere.</p></div>
+        <h3 data-i18n="features.12">Nosy, on&nbsp;request</h3><p data-i18n="features.13">Press I for the histogram, the camera and exposure, and where the shot was taken, in your language and worked out on your Mac, with nothing sent anywhere.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3 data-i18n="features.14">Mac to the core</h3><p data-i18n="features.15">Real Mac menus, full screen, Open With, drag and drop, true colours, and HDR that glows on HDR screens.</p></div>
+        <h3 data-i18n="features.14">Mac to&nbsp;the&nbsp;core</h3><p data-i18n="features.15">Real Mac menus, full screen, Open With, drag and drop, true colours, and HDR that glows on HDR screens.</p></div>
     </div>
   </section>
 
@@ -727,7 +727,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
     <div class="split">
       <div>
         <p data-i18n="keyboard.1" class="eyebrow">keyboard</p>
-        <h2 data-i18n="keyboard.2" id="h-keys">Your mouse can take the day off.</h2>
+        <h2 data-i18n="keyboard.2" id="h-keys">Your&nbsp;mouse can take the&nbsp;day off.</h2>
         <p data-i18n="keyboard.3" class="sub">Every viewer action is one key, no modifiers to hold. Coming from a classic Windows viewer? Your fingers already know most of these. The ⌘ shortcuts are there too.</p>
       </div>
       <div data-i18n-attr="keyboard.4" class="sheet" aria-label="Keyboard cheat sheet">
@@ -751,19 +751,19 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 
   <section id="formats" aria-labelledby="h-formats">
     <p data-i18n="formats.1" class="eyebrow">formats</p>
-    <h2 data-i18n="formats.2" id="h-formats">Opens the usual suspects. And the odd ones.</h2>
+    <h2 data-i18n="formats.2" id="h-formats">Opens the&nbsp;usual suspects. And&nbsp;the&nbsp;odd ones.</h2>
     <p data-i18n="formats.3" class="sub">Every picture shows up the right way round, in true colour.</p>
     <div class="fgroups">
       <div class="fgroup">
-        <h3 data-i18n="formats.4">Everything your Mac opens</h3><p data-i18n="formats.5">Phone photos, camera RAW, the modern web formats WebP, AVIF and JPEG XL, even SVG and PDF pages.</p>
+        <h3 data-i18n="formats.4">Everything your&nbsp;Mac opens</h3><p data-i18n="formats.5">Phone photos, camera RAW, the modern web formats WebP, AVIF and JPEG XL, even SVG and PDF pages.</p>
         <ul data-i18n-attr="formats.6" class="exts" aria-label="Examples"><li data-i18n="formats.7">.jpg</li><li data-i18n="formats.8">.heic</li><li data-i18n="formats.9">.png</li><li data-i18n="formats.10">.webp</li><li data-i18n="formats.11">.avif</li><li data-i18n="formats.12">.jxl</li><li data-i18n="formats.13">.dng</li><li data-i18n="formats.14">.tiff</li><li data-i18n="formats.15">.psd</li><li data-i18n="formats.16">.exr</li><li data-i18n="formats.17">.svg</li><li data-i18n="formats.18">.pdf</li><li data-i18n="formats.19" class="more">and friends</li></ul>
       </div>
       <div class="fgroup">
-        <h3 data-i18n="formats.20">The forgotten classics</h3><p data-i18n="formats.21">Formats macOS gave up on, read by Featherview itself. That PCX from your first PC, a MacPaint doodle, a telescope’s FITS? Opens fine, and Finder shows their thumbnails and Quick Look previews too.</p>
+        <h3 data-i18n="formats.20">The&nbsp;forgotten classics</h3><p data-i18n="formats.21">Formats macOS gave up on, read by Featherview itself. That PCX from your first PC, a MacPaint doodle, a telescope’s FITS? Opens fine, and Finder shows their thumbnails and Quick Look previews too.</p>
         <ul data-i18n-attr="formats.22" class="exts" aria-label="Examples"><li data-i18n="formats.23">.pcx</li><li data-i18n="formats.24">.qoi</li><li data-i18n="formats.25">.xpm</li><li data-i18n="formats.26">.xbm</li><li data-i18n="formats.27">.iff</li><li data-i18n="formats.28">.ras</li><li data-i18n="formats.29">.mac</li><li data-i18n="formats.30">.fits</li><li data-i18n="formats.31">.xwd</li><li data-i18n="formats.32">.ani</li><li data-i18n="formats.33" class="more">and more</li></ul>
       </div>
       <div class="fgroup">
-        <h3 data-i18n="formats.34">Fresh from the editor</h3><p data-i18n="formats.35">Layered Photoshop PSD and PSB, GIMP, Krita, Paint.NET and PaintShop Pro files, shown flattened. Procreate artwork from your iPad too, at full size. No editor needed.</p>
+        <h3 data-i18n="formats.34">Fresh from the&nbsp;editor</h3><p data-i18n="formats.35">Layered Photoshop PSD and PSB, GIMP, Krita, Paint.NET and PaintShop Pro files, shown flattened. Procreate artwork from your iPad too, at full size. No editor needed.</p>
         <ul data-i18n-attr="formats.36" class="exts" aria-label="Examples"><li data-i18n="formats.37">.psb</li><li data-i18n="formats.38">.xcf</li><li data-i18n="formats.39">.kra</li><li data-i18n="formats.40">.ora</li><li data-i18n="formats.41">.procreate</li><li data-i18n="formats.42">.pdn</li><li data-i18n="formats.43">.psp</li></ul>
       </div>
     </div>
@@ -774,7 +774,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
     <div class="split batch-top">
       <div>
         <p data-i18n="batch.1" class="eyebrow">batch</p>
-        <h2 data-i18n="batch.2" id="h-batch">A whole shoot in. Exactly what you need out.</h2>
+        <h2 data-i18n="batch.2" id="h-batch">A&nbsp;whole shoot in. Exactly what you need out.</h2>
         <p data-i18n="batch.3" class="sub" style="margin-bottom:0">Pick the keepers, choose a format, a size and a name, add the steps you want, watch the preview follow along, press Convert. Keep the recipe as a preset for next time.</p>
       </div>
       <div>
@@ -818,12 +818,12 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 
   <section id="languages" class="center" aria-labelledby="h-langs">
     <p data-i18n="languages.1" class="eyebrow">languages</p>
-    <h2 data-i18n="languages.2" id="h-langs">Speaks your language. Thirty of them.</h2>
+    <h2 data-i18n="languages.2" id="h-langs">Speaks your&nbsp;language. Thirty-one of&nbsp;them.</h2>
     <p data-i18n="languages.3" class="sub">Featherview follows your Mac’s language. Arabic and Hebrew flip the whole window right to left. Your photos stay the right way round.</p>
     <ul class="langs">
       <li lang="id">Bahasa Indonesia</li><li lang="ms">Bahasa Melayu</li><li lang="ca">Català</li><li lang="cs">Čeština</li><li lang="da">Dansk</li>
       <li lang="de">Deutsch</li><li lang="en">English</li><li lang="es">Español</li><li lang="fr">Français</li><li lang="it">Italiano</li>
-      <li lang="hu">Magyar</li><li lang="nl">Nederlands</li><li lang="pl">Polski</li><li lang="pt-BR">Português (Brasil)</li><li lang="ro">Română</li>
+      <li lang="hu">Magyar</li><li lang="nl">Nederlands</li><li lang="pcm">Pidgin (West Africa)</li><li lang="pl">Polski</li><li lang="pt-BR">Português (Brasil)</li><li lang="ro">Română</li>
       <li lang="fi">Suomi</li><li lang="sv">Svenska</li><li lang="vi">Tiếng Việt</li><li lang="tr">Türkçe</li><li lang="el">Ελληνικά</li>
       <li lang="ru">Русский</li><li lang="uk">Українська</li><li lang="he" dir="rtl">עברית</li><li lang="ar" dir="rtl">العربية</li><li lang="hi">हिन्दी</li>
       <li lang="th">ไทย</li><li lang="ko">한국어</li><li lang="ja">日本語</li><li lang="zh-Hans">简体中文</li><li lang="zh-Hant">繁體中文</li>
@@ -834,18 +834,18 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
     <p data-i18n="faq.1" class="eyebrow">questions</p>
     <h2 data-i18n="faq.2" id="h-faq">Asked before you download.</h2>
     <div class="grid">
-      <div class="card"><h3 data-i18n="faq.3">Is there IrfanView for Mac?</h3><p data-i18n="faq.4">No, it runs on Windows only. Featherview is an independent Mac alternative in the same spirit: open one picture and the arrow keys take you through the folder, R and L rotate, and batch conversion handles the rest. Most of the single keys are the same, so your fingers already know them. It isn’t affiliated with IrfanView.</p></div>
-      <div class="card"><h3 data-i18n="faq.5">How do I open a PSD without Photoshop?</h3><p data-i18n="faq.6">Double-click it in Featherview. Layered PSD and PSB files show flattened, even 4.6 GB ones, and Finder shows thumbnails of GIMP and Procreate files too.</p></div>
-      <div class="card"><h3 data-i18n="faq.7">Can I view WebP and JPEG XL on a Mac?</h3><p data-i18n="faq.8">Yes, and save to them too: WebP, JPEG XL, AVIF and HEIC, plus older formats macOS no longer opens, with Quick Look previews in Finder.</p></div>
-      <div class="card"><h3 data-i18n="faq.9">Can I flip through a folder like on Windows?</h3><p data-i18n="faq.10">That’s the point. Open one photo, then → and ← step through the whole folder. Delete moves a reject to the Trash.</p></div>
-      <div class="card"><h3 data-i18n="faq.11">Can it batch convert and resize?</h3><p data-i18n="faq.12">Yes: HEIC to JPEG, PNG to WebP, resize, rename, crop and watermark a whole shoot, with a live preview. It never overwrites a file.</p></div>
-      <div class="card"><h3 data-i18n="faq.13">Is it really free?</h3><p data-i18n="faq.14">Yes. Open source under the MIT licence, no ads, no account, no paid tier. It updates itself, and runs on Apple Silicon and Intel Macs with macOS 14 or later.</p></div>
+      <div class="card"><h3 data-i18n="faq.3">Is&nbsp;there IrfanView for&nbsp;Mac?</h3><p data-i18n="faq.4">No, it runs on Windows only. Featherview is an independent Mac alternative in the same spirit: open one picture and the arrow keys take you through the folder, R and L rotate, and batch conversion handles the rest. Most of the single keys are the same, so your fingers already know them. It isn’t affiliated with IrfanView.</p></div>
+      <div class="card"><h3 data-i18n="faq.5">How do I open a&nbsp;PSD without Photoshop?</h3><p data-i18n="faq.6">Double-click it in Featherview. Layered PSD and PSB files show flattened, even 4.6 GB ones, and Finder shows thumbnails of GIMP and Procreate files too.</p></div>
+      <div class="card"><h3 data-i18n="faq.7">Can I view WebP and&nbsp;JPEG XL on&nbsp;a&nbsp;Mac?</h3><p data-i18n="faq.8">Yes, and save to them too: WebP, JPEG XL, AVIF and HEIC, plus older formats macOS no longer opens, with Quick Look previews in Finder.</p></div>
+      <div class="card"><h3 data-i18n="faq.9">Can I flip through a&nbsp;folder like on&nbsp;Windows?</h3><p data-i18n="faq.10">That’s the point. Open one photo, then → and ← step through the whole folder. Delete moves a reject to the Trash.</p></div>
+      <div class="card"><h3 data-i18n="faq.11">Can it&nbsp;batch convert and&nbsp;resize?</h3><p data-i18n="faq.12">Yes: HEIC to JPEG, PNG to WebP, resize, rename, crop and watermark a whole shoot, with a live preview. It never overwrites a file.</p></div>
+      <div class="card"><h3 data-i18n="faq.13">Is&nbsp;it&nbsp;really free?</h3><p data-i18n="faq.14">Yes. Open source under the MIT licence, no ads, no account, no paid tier. It updates itself, and runs on Apple Silicon and Intel Macs with macOS 14 or later.</p></div>
     </div>
   </section>
 
   <section class="closing" aria-labelledby="h-close">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#icon"/></svg>
-    <h2 data-i18n="page.22" id="h-close">Free, light as a feather, made for the Mac.</h2>
+    <h2 data-i18n="page.22" id="h-close">Free, light as a&nbsp;feather, made for&nbsp;the&nbsp;Mac.</h2>
     <p data-i18n="page.23" class="sub">Written in Swift on macOS’s own image engine. Your Photos library too, browsed with the arrow keys. <a href="https://github.com/featherview/featherview/blob/main/ROADMAP.md">Next&nbsp;up</a>.</p>
     <div class="cta"><a data-i18n="page.24" class="btn primary" href="https://github.com/featherview/featherview">Follow on GitHub</a></div>
   </section>
@@ -862,7 +862,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 <script>
 fvReady.then(() => {
 const lang = document.getElementById("lang"); lang.value = fvLang; document.getElementById("langname").textContent = lang.selectedOptions[0].text;
-lang.addEventListener("change", () => { try { sessionStorage.setItem("fv-lang", lang.value); } catch (e) {} location.reload(); });
+lang.addEventListener("change", () => { try { localStorage.setItem("fv-lang", lang.value); } catch (e) {} location.reload(); });
 // Demo photos are random landscapes drawn as SVG, seeded by image number so going back shows the same one.
 const $ = id => document.getElementById(id);
 // camera, lens, focal length, aperture, 35 mm equivalent (when it differs), colour profile

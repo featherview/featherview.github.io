@@ -19,11 +19,12 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 ROOT = Path(__file__).resolve().parent.parent
 PAGE, DIR = ROOT / "index.html", ROOT / "i18n"
 SOURCES = DIR / "sources.json"  # per language: key -> hash of the English it was translated from
-LANGS = "ar ca cs da de el es fi fr he hi hu id it ja ko ms nl pl pt-BR ro ru sv th tr uk vi zh-Hans zh-Hant".split()
+LANGS = "ar ca cs da de el es fi fr he hi hu id it ja ko ms nl pcm pl pt-BR ro ru sv th tr uk vi zh-Hans zh-Hant".split()
 SKIP = {"script", "style", "svg", "code", "pre", "kbd", "template", "select", "option", "textarea"}
 ATTRS = ["aria-label", "title", "alt", "aria-roledescription", "placeholder"]
 LETTER = re.compile(r"[^\W\d_]{2}")
 CATALOG = ROOT.parent / "featherview" / "Resources" / "Localizable.xcstrings"
+PIDGIN_STYLE = CATALOG.parents[1] / "docs/pidgin-style.md"
 
 
 def app_strings():
@@ -143,7 +144,7 @@ others keep US dollars ($99, $5). The fee paragraph is a warm, personal plea in 
 NAMES = {"ar": "Arabic", "ca": "Catalan", "cs": "Czech", "da": "Danish", "de": "German", "el": "Greek",
          "es": "Spanish", "fi": "Finnish", "fr": "French", "he": "Hebrew", "hi": "Hindi", "hu": "Hungarian",
          "id": "Indonesian", "it": "Italian", "ja": "Japanese", "ko": "Korean", "ms": "Malay", "nl": "Dutch",
-         "pl": "Polish", "pt-BR": "Brazilian Portuguese", "ro": "Romanian", "ru": "Russian", "sv": "Swedish",
+         "pcm": "Pidgin (West Africa)", "pl": "Polish", "pt-BR": "Brazilian Portuguese", "ro": "Romanian", "ru": "Russian", "sv": "Swedish",
          "th": "Thai", "tr": "Turkish", "uk": "Ukrainian", "vi": "Vietnamese", "zh-Hans": "Simplified Chinese",
          "zh-Hant": "Traditional Chinese (Taiwan)"}
 
@@ -191,7 +192,9 @@ def translate(code, en, src, app):
                   "properties": {i: {"type": "string"} for i in ids}}
         prompt = PROMPT.format(name=NAMES[code], code=code, glossary=glossary,
                                strings=json.dumps({i: todo[k] for i, k in ids.items()}, ensure_ascii=False, indent=1))
-        out = subprocess.run(["claude", "-p", "--model", "sonnet", "--tools", "", "--output-format", "json",
+        if code == "pcm":  # Pidgin has no settled spelling: the app's style guide fixes it for both
+            prompt = PIDGIN_STYLE.read_text() + "\n\n" + prompt
+        out = subprocess.run(["claude", "-p", "--model", "opus" if code == "pcm" else "sonnet", "--tools", "", "--output-format", "json",
                               "--json-schema", json.dumps(schema)], input=prompt, capture_output=True, text=True)
         res = json.loads(out.stdout or "{}") if out.stdout.startswith("{") else {}
         got = {ids[i]: v for i, v in (res.get("structured_output") or {}).items() if i in ids}

@@ -13,10 +13,14 @@ The demo photos are generated in the page itself, so the repo holds no image fil
 `index.html` stays English. Every other language lives in `i18n/<lang>.json`: a small script in the
 page's `<head>` picks the visitor's choice for this session (the picker in the nav), else the
 browser's language, loads that file and shows the page once it's applied. English loads nothing extra.
+The picker's choice is kept in `localStorage`. A browser set to English in Nigeria
+(an `en-NG` language or the `Africa/Lagos` time zone, read in the page,
+nothing sent anywhere) starts in Pidgin (`pcm`), since no browser offers Pidgin as a language.
 
 After changing text in `index.html`, run `python3 tools/i18n.py`. It marks new text elements, refreshes
 `i18n/en.json` and translates whatever is new or changed in every language (one `claude -p` call per
-language; strings the app already has take the app's translation from `../featherview`).
+language; strings the app already has take the app's translation from `../featherview`). Pidgin follows the app's
+`../featherview/docs/pidgin-style.md` (spelling and grammar rules), which the script adds to its prompt.
 `i18n/sources.json` records which English each translation came from, so running it for a few
 languages (`python3 tools/i18n.py de fr`) leaves nothing stale in the others.
 
