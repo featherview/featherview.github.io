@@ -161,6 +161,8 @@ def keep_together(s, code=""):
         s = re.sub(r"(<[^>]*>)|'", lambda m: m.group(1) or "\u2019", s)
     if code in ("ar", "he"):
         s = re.sub("(?<!\u2066)([←→↑↓])(?!\u2069)", "\u2066\\1\u2069", s)
+    if code == "pcm":  # docs/pidgin-style.md: na, wey, de, the, to and and never end a line (text only, not inside tags)
+        s = re.sub(r"(<[^>]*>)|\b((?i:na|wey|de|the|to|and)) (?=\S)", lambda m: m.group(1) or m.group(2) + "\u00a0", s)
     return s
 
 
