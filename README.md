@@ -13,7 +13,8 @@ The demo photos are generated in the page itself, so the repo holds no image fil
 `index.html` stays English. Every other language lives in `i18n/<lang>.json`: a small script in the
 page's `<head>` picks the visitor's choice for this session (the picker in the nav), else the
 browser's language, loads that file and shows the page once it's applied. English loads nothing extra.
-The picker's choice is kept in `localStorage`. A browser set to English in Nigeria
+The picker's choice is kept in `localStorage`. `?lang=<code>` (e.g. `?lang=pcm`) opens the page in
+that language without storing it; the picker drops it again. A browser set to English in Nigeria
 (an `en-NG` language or the `Africa/Lagos` time zone, read in the page,
 nothing sent anywhere) starts in Pidgin (`pcm`), since no browser offers Pidgin as a language.
 

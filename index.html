@@ -2,16 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Language: the visitor's choice in the picker (kept), else the browser's; English in Nigeria (by browser region or time zone, read locally) starts in Pidgin. Other languages load i18n/<lang>.json; the page stays hidden until it is applied (1.5 s at most). */
-(()=>{const L=["en","id","ms","ca","cs","da","de","es","fr","it","hu","nl","pcm","pl","pt-BR","ro","fi","sv","vi","tr","el","ru","uk","he","ar","hi","th","ko","ja","zh-Hans","zh-Hant"],h=document.documentElement;let l;try{l=localStorage.getItem("fv-lang")}catch(e){}
-if(!L.includes(l)){l="en";for(const b of navigator.languages||[navigator.language]){const x=b.toLowerCase(),p=x.split("-")[0];const m=p==="zh"?(/hant|tw|hk|mo/.test(x)?"zh-Hant":"zh-Hans"):p==="pt"?"pt-BR":L.find(c=>c.toLowerCase()===x)||L.find(c=>c.split("-")[0]===p);if(m){l=m;break}}let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}if(l==="en"&&((navigator.languages||[]).some(b=>/^en-ng$/i.test(b))||z==="Africa/Lagos"))l="pcm"}
-window.fvLang=l;window.fvDict=null;if(l==="en"){window.fvReady=Promise.resolve();return}
-h.classList.add("i18n");const show=()=>h.classList.remove("i18n");setTimeout(show,1500);
-window.fvReady=fetch("i18n/"+l+".json").then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){window.fvDict=d;h.lang=l;if(l==="ar"||l==="he")h.dir="rtl";fvApply(d)}show()})})();
-function fvApply(d){const A=["aria-label","title","alt","aria-roledescription","placeholder","content"],q=s=>document.querySelectorAll(s);
-q("[data-i18n]").forEach(e=>{const v=d[e.dataset.i18n];if(v==null)return;const k=[...e.querySelectorAll("[data-keep]")].map(x=>x.innerHTML);e.innerHTML=v;e.querySelectorAll("[data-keep]").forEach((x,i)=>{if(k[i]!=null)x.innerHTML=k[i]})});
-q("[data-i18n-attr]").forEach(e=>A.forEach(a=>{const v=d[e.dataset.i18nAttr+"@"+a];if(v!=null)e.setAttribute(a,v)}))}
-const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/g,(m,k)=>v[k]):r};
+<script>
+// Language: ?lang=<code>, else the picker's stored choice, else the browser's languages; English in Nigeria
+// (by browser region or time zone, read locally) starts in Pidgin. Other languages load i18n/<lang>.json, and
+// the page stays hidden until it is applied (1.5 s at most).
+(() => {
+  const langs = ["en", "id", "ms", "ca", "cs", "da", "de", "es", "fr", "it", "hu", "nl", "pcm", "pl", "pt-BR", "ro",
+    "fi", "sv", "vi", "tr", "el", "ru", "uk", "he", "ar", "hi", "th", "ko", "ja", "zh-Hans", "zh-Hant"];
+  const known = code => langs.find(c => c.toLowerCase() === (code || "").toLowerCase());
+  const browser = navigator.languages || [navigator.language];
+
+  function fromBrowser() {
+    for (const tag of browser) {
+      const x = tag.toLowerCase(), base = x.split("-")[0];
+      if (base === "zh") return /hant|tw|hk|mo/.test(x) ? "zh-Hant" : "zh-Hans";
+      if (base === "pt") return "pt-BR";
+      const match = known(x) || langs.find(c => c.split("-")[0] === base);
+      if (match) return match;
+    }
+    return "en";
+  }
+  function inNigeria() {
+    let zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    return browser.some(tag => /^en-ng$/i.test(tag)) || zone === "Africa/Lagos";
+  }
+
+  let lang = known(new URLSearchParams(location.search).get("lang"));
+  if (!lang) try { lang = known(localStorage.getItem("fv-lang")); } catch (e) {}
+  if (!lang) {
+    lang = fromBrowser();
+    if (lang === "en" && inNigeria()) lang = "pcm";
+  }
+
+  window.fvLang = lang;
+  window.fvDict = null;
+  if (lang === "en") {
+    window.fvReady = Promise.resolve();
+    return;
+  }
+  const root = document.documentElement, show = () => root.classList.remove("i18n");
+  root.classList.add("i18n");
+  setTimeout(show, 1500);
+  window.fvReady = fetch(`i18n/${lang}.json`)
+    .then(r => r.ok ? r.json() : null)
+    .catch(() => null)
+    .then(dict => {
+      if (dict) {
+        window.fvDict = dict;
+        root.lang = lang;
+        if (lang === "ar" || lang === "he") root.dir = "rtl";
+        fvApply(dict);
+      }
+      show();
+    });
+})();
+
+// Puts the translation into the page; the content of [data-keep] elements stays as it was.
+function fvApply(dict) {
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    const text = dict[el.dataset.i18n];
+    if (text == null) continue;
+    const kept = [...el.querySelectorAll("[data-keep]")].map(x => x.innerHTML);
+    el.innerHTML = text;
+    el.querySelectorAll("[data-keep]").forEach((x, i) => { if (kept[i] != null) x.innerHTML = kept[i]; });
+  }
+  for (const el of document.querySelectorAll("[data-i18n-attr]")) {
+    for (const attr of ["aria-label", "title", "alt", "aria-roledescription", "placeholder", "content"]) {
+      const text = dict[`${el.dataset.i18nAttr}@${attr}`];
+      if (text != null) el.setAttribute(attr, text);
+    }
+  }
+}
+
+// A string the demo shows, translated, with {name} placeholders filled from vars.
+const T = (s, vars) => {
+  const text = window.fvDict && fvDict[s] || s;
+  return vars ? text.replace(/\{(\w+)\}/g, (m, k) => vars[k]) : text;
+};
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="head.1">Featherview — free, open-source image viewer for Mac</title>
@@ -861,349 +929,608 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
 
 <script>
 fvReady.then(() => {
-const lang = document.getElementById("lang"); lang.value = fvLang; document.getElementById("langname").textContent = lang.selectedOptions[0].text;
-lang.addEventListener("change", () => { try { localStorage.setItem("fv-lang", lang.value); } catch (e) {} location.reload(); });
-// Demo photos are random landscapes drawn as SVG, seeded by image number so going back shows the same one.
-const $ = id => document.getElementById(id);
-// camera, lens, focal length, aperture, 35 mm equivalent (when it differs), colour profile
-const cams = [["iPhone 16 Pro","Back camera 6.8 mm f/1.78","6.8","1.78","24 mm","Display P3"],["Fujifilm X-T5","16 mm f/2.8","16","2.8","24 mm","sRGB IEC61966-2.1"],
-  ["Sony A7 IV","35 mm f/1.4","35","1.4",null,"sRGB IEC61966-2.1"],["Canon R6","50 mm f/1.8","50","1.8",null,"Adobe RGB (1998)"],
-  ["Nikon Z6 II","85 mm f/1.8","85","1.8",null,"sRGB IEC61966-2.1"],["Ricoh GR III","18.3 mm f/2.8","18.3","2.8","28 mm","sRGB IEC61966-2.1"]];
-const sizes = [[6000, 4000], [6240, 4160], [4032, 2688], [7728, 5152]];
-function rng(seed) { return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function scene(seed, id) {
-  const r = rng(seed), pick = a => a[Math.floor(r() * a.length)], g = "sk" + id; // gradient id unique per SVG on the page
-  const h = Math.floor(r() * 360), night = r() < .25;
-  const sky = night ? [`hsl(${h} 45% 9%)`, `hsl(${h + 20} 40% 24%)`] : [`hsl(${h} 70% ${45 + r() * 20}%)`, `hsl(${h + 30 + r() * 30} 85% ${70 + r() * 15}%)`];
-  const sx = 40 + r() * 220, sy = 25 + r() * 70;
-  let out = `<rect width="300" height="200" fill="url(#${g})"/>`;
-  if (night) for (let i = 0; i < 40; i++) out += `<circle cx="${r() * 300}" cy="${r() * 110}" r="${r() * .9 + .2}" fill="#fff" opacity="${.3 + r() * .7}"/>`;
-  out += `<circle cx="${sx}" cy="${sy}" r="${10 + r() * 16}" fill="${night ? "#eef3ff" : `hsl(${h + 40} 100% 92%)`}" opacity=".92"/>`;
-  const layers = 2 + Math.floor(r() * 3), water = r() < .35, hh = h + 150 + r() * 80;
-  for (let k = 0; k < layers; k++) {
-    const base = 105 + k * 22 + r() * 10, amp = 45 - k * 9, pts = [];
-    for (let x = 0; x <= 300; x += 15 + r() * 25) pts.push(`${x.toFixed(0)} ${(base - r() * amp).toFixed(0)}`);
-    pts.push(`300 ${(base - r() * amp).toFixed(0)}`);
-    const l = night ? 7 + k * 3 : 58 - k * (40 / layers), sat = night ? 20 : 18 + k * 8; // far ridges fade toward the sky
-    out += `<path d="M0 200 L${pts.join(" L")} L300 200Z" fill="hsl(${hh} ${sat}% ${l}%)"/>`;
-  }
-  if (water) out += `<rect y="160" width="300" height="40" fill="url(#${g})" opacity=".85"/><rect y="160" width="300" height="1" fill="#fff" opacity=".25"/>`;
-  const cam = pick(cams), [w, hgt] = pick(sizes);
-  const d = 1 + Math.floor(r() * 28), mo = Math.floor(r() * 9), hr = night ? 21 + Math.floor(r() * 3) : 7 + Math.floor(r() * 11), mi = Math.floor(r() * 60);
-  return { svg: `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>${out}</svg>`,
-    cam, night, w, h: hgt, mb: (w * hgt / 1e6 * (.32 + r() * .2)).toFixed(1),
-    date: new Date(2026, mo, d, hr, mi).toLocaleString(fvLang, { dateStyle: "medium", timeStyle: "short" }), day: new Date(2026, mo, d).toLocaleDateString(fvLang, { dateStyle: "medium" }),
-    exp: night ? pick(["4", "8", "15"]) : pick(["1/125", "1/250", "1/500", "1/1000"]), iso: night ? pick(["800", "1600", "3200"]) : pick(["64", "100", "200"]) };
-}
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = () => calm.matches ? "auto" : "smooth";
+  const flash = (el, ms = 140) => {
+    el.classList.add("hit");
+    setTimeout(() => el.classList.remove("hit"), ms);
+  };
 
-const win = $("win"), photo = $("photo"), fit = photo.parentElement;
-let n = 41, total = 120, gone = 0, rot = 0, zoom = 1, px = 0, py = 0, cur, timer;
-const fitPct = () => photo.offsetWidth * devicePixelRatio / cur.w * 100;
-function visual() { const w = photo.offsetWidth * zoom, h = w / 1.5; return rot % 180 ? [h, w] : [w, h]; }
-const larger = () => { const [w, h] = visual(); return w > win.clientWidth + 1 || h > win.clientHeight + 1; };
-function layout() {
-  photo.classList.toggle("turned", rot % 180 !== 0);
-  fit.classList.toggle("over", zoom > 1.001);
-  const [w, h] = visual(), mx = Math.max(0, (w - win.clientWidth) / 2), my = Math.max(0, (h - win.clientHeight) / 2);
-  px = Math.max(-mx, Math.min(mx, px)); py = Math.max(-my, Math.min(my, py));
-  photo.style.transform = `translate(${px}px, ${py}px) rotate(${rot}deg) scale(${zoom})`;
-  $("s-zoom").textContent = `${Math.round(fitPct() * zoom)} %`;
-}
-function show(first) { // browsing is instant: no transition between images
-  cur = scene(n * 1009 + gone, "m");
-  photo.innerHTML = cur.svg; rot = 0; zoom = 1; px = py = 0;
-  if (!first) { photo.style.transition = "none"; layout(); photo.offsetWidth; photo.style.transition = ""; } // first: the ResizeObserver lays it out, without forcing a reflow during load
-  $("title").textContent = `IMG_${2000 + n}.jpg`; $("count").textContent = `— ${n} / ${total}`;
-  $("s-size").textContent = `${cur.w} × ${cur.h}`; $("s-bytes").textContent = `${cur.mb} MB`;
-  $("s-pos").textContent = `${n} / ${total}`; $("s-date").textContent = cur.date;
-  infoShow();
-}
-// Info panel (I), as in the app: header with the place, a histogram counted from the picture on screen, then groups that
-// stay open or closed from image to image. Places and camera details are made up per image, from the same seed.
-const places = [ // header, Location's full name, latitude, longitude, altitude (none at sea)
-  [T("Andermatt, Switzerland"), T("near Andermatt, Uri, Switzerland"), 46.6356, 8.5939, 1447],
-  [T("Nürnberg-Wetzendorf, Germany"), T("near Nürnberg-Wetzendorf, Bavaria, Germany"), 49.4712, 11.0517, 309],
-  [T("Hallstatt, Austria"), T("near Hallstatt, Upper Austria, Austria"), 47.5622, 13.6493, 511],
-  [T("Tromsø, Norway"), T("near Tromsø, Troms, Norway"), 69.6489, 18.9551, 14],
-  [T("Portree, United Kingdom"), T("near Portree, Scotland, United Kingdom"), 57.4129, -6.1942, 41],
-  [T("Banff, Canada"), T("near Banff, Alberta, Canada"), 51.1784, -115.5708, 1383],
-  [T("North Atlantic, off Gambia"), T("North Atlantic Ocean, off Banjul, Gambia"), 13.3412, -17.2954, null],
-  [T("Sahara, near Algeria"), T("Sahara, near Algeria"), 24.5583, 9.4846, 1094],
-];
-const info = $("info"), plot = $("plot"), curves = $("curves"), bubble = $("bubble");
-const panel = { open: new Set(["camera", "location"]), rgb: false, since: 0, hist: null, token: 0, clip: -1 };
-const num = x => x.toLocaleString(fvLang);
-const ic = (g, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#g-${g}"/></svg>`;
-const infoOpen = () => info.classList.contains("open");
-function details(seed) {
-  const r = rng(seed ^ 0x51ed), pick = a => a[Math.floor(r() * a.length)];
-  return { place: r() < .8 ? pick(places) : null, bias: pick(["−0.7 EV", "−0.3 EV", "+0.3 EV", null, null]),
-    flash: T("No flash"), wb: cur.night ? T("Auto") : pick([T("Auto"), T("Daylight"), T("Cloudy")]), meter: pick([T("Multi-segment"), T("Centre-weighted"), T("Spot")]),
-    rating: r() < .45 ? 2 + Math.floor(r() * 4) : 0, keywords: pick([T("mountains, dusk"), T("lake, hiking"), T("coast, trip"), T("night sky, stars")]),
-    folder: pick(["~/Pictures/Hiking 2026", "~/Pictures/Coast", "~/Desktop/Trip"]), edited: 1 + Math.floor(r() * 3) };
-}
-function infoShow() {
-  const [model, lens, focal, aperture, eq, profile] = cur.cam, d = details(n * 1009 + gone), p = d.place, name = `IMG_${2000 + n}.jpg`;
-  const ll = (v, a, b) => `${Math.abs(v).toFixed(4)}° ${v < 0 ? b : a}`;
-  const row = (k, v) => v ? `<div class="ir"><span>${k}</span><b title="${v}">${v}</b></div>` : "";
-  const btn = (g, label, say) => `<div class="ir btns"><button class="sb" data-say="${say}">${ic(g)}${label}</button></div>`;
-  const stars = d.rating && "★".repeat(d.rating) + "☆".repeat(5 - d.rating);
-  $("ihead").innerHTML = `<b title="${name}">${name}</b><small>JPEG · ${num(cur.w)} × ${num(cur.h)} · ${cur.mb} MB</small>` +
-    (p ? `<p>${ic("pin")}${p[0]}</p>` : "");
-  const groups = [
-    ["camera", T("Camera"), model, `<div class="expo"><div class="tiles">
-      <div><b>${cur.exp}</b><small>${ic("timer")}${T("sec")}</small></div><div><b>${aperture}</b><small>${T("ƒ stop")}</small></div>
-      <div><b>${cur.iso}</b><small>${T("ISO speed")}</small></div><div${eq ? ` title="${T("{eq} equivalent", { eq })}"` : ""}><b>${focal}</b><small>${ic("lens")}mm</small></div></div>
-      <div class="chips">${[["bias", d.bias], ["flash", d.flash], ["wb", d.wb], ["meter", d.meter]].filter(c => c[1]).map(([g, t]) => `<span>${ic(g)}${t}</span>`).join("")}</div></div>` +
-      row(T("Lens"), lens) + row(T("35 mm equivalent"), eq) + row(T("Taken"), cur.date)],
-    ["image", T("Image"), `${profile.startsWith("sRGB") ? "sRGB" : profile.replace("Display ", "").replace(" (1998)", "")} · 8-bit`,
-      row(T("Dimensions"), `${num(cur.w)} × ${num(cur.h)} · ${(cur.w * cur.h / 1e6).toFixed(1)} MP`) + row(T("Colour profile"), profile) + row(T("Bit depth"), T("8 bits per channel"))],
-    p && ["location", T("Location"), p[4] == null ? "" : `${num(p[4])} m`, `<div class="pl">${p[1]}</div>` + row(T("Latitude"), ll(p[2], "N", "S")) +
-      row(T("Longitude"), ll(p[3], "E", "W")) + row(T("Altitude"), p[4] == null ? "" : `${num(p[4])} m`) + btn("map", T("Open in Maps"), T("Maps would open at this spot. Nothing loads before the click."))],
-    stars && ["description", T("Description"), stars, row(T("Keywords"), d.keywords) + row(T("Rating"), stars)],
-    ["file", T("File"), `${cur.day}, 18:${String(10 + d.edited * 7)}`, row(T("Folder"), d.folder) + row(T("Modified"), `${cur.day}, 18:${String(10 + d.edited * 7)}`) +
-      row(T("Created"), cur.date) + btn("folder", T("Show in Finder"), T("Finder would show {name}.", { name }))],
-  ].filter(Boolean);
-  // the focused control stays focused when the next image has it, else the focus moves on to the next one
-  const a = document.activeElement, g = info.contains(a) && a.closest(".grp"), had = g && [g.dataset.g, stops().indexOf(a), a.matches(".sb")];
-  $("groups").innerHTML = groups.map(([id, title, summary, body]) => `<div class="grp${panel.open.has(id) ? " open" : ""}" data-g="${id}">
-    <button aria-expanded="${panel.open.has(id)}">${ic(id)}<b>${title}</b><span>${summary}</span>${ic("next", "ic chev")}</button>
-    <div class="gbody"><div>${body}</div></div></div>`).join("");
-  if (had) (info.querySelector(`[data-g="${had[0]}"] ${had[2] ? ".sb" : "> button"}`) || stops()[had[1]] || $("mode")).focus({ preventScroll: true });
-  // the next picture's histogram rises from the baseline once counted, unless the panel is only just opening
-  panel.hist = null; drawHist();
-  if (!infoOpen()) return;
-  if (!calm.matches && performance.now() - panel.since > 180) { curves.classList.remove("rising"); curves.style.transform = "scaleY(0)"; }
-  count(cur.svg);
-}
-// Counts 256 levels per channel from the picture as drawn, at 150 × 100 (as the app counts the screen-size decode).
-const hc = document.createElement("canvas"); hc.width = 150; hc.height = 100;
-const hx = hc.getContext("2d", { willReadFrequently: true });
-function count(svg) {
-  const img = new Image(), t = ++panel.token;
-  img.src = "data:image/svg+xml," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" '));
-  img.decode().then(() => {
-    if (t !== panel.token) return; // a newer picture came first
-    hx.drawImage(img, 0, 0, 150, 100);
-    const px = hx.getImageData(0, 0, 150, 100).data, bins = [0, 1, 2, 3].map(() => new Float32Array(256));
-    for (let i = 0; i < px.length; i += 4) {
-      bins[0][Math.round(.2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2])]++; // Rec. 709 luminance
-      bins[1][px[i]]++; bins[2][px[i + 1]]++; bins[3][px[i + 2]]++;
+  // Language picker: the choice is kept, and a ?lang= in the address gives way to it.
+  const picker = $("lang");
+  picker.value = fvLang;
+  $("langname").textContent = picker.selectedOptions[0].text;
+  picker.addEventListener("change", () => {
+    try { localStorage.setItem("fv-lang", picker.value); } catch (e) {}
+    const url = new URL(location.href);
+    url.searchParams.delete("lang");
+    location.href = url.href;
+  });
+
+  // Demo photos are random landscapes drawn as SVG, seeded by image number so going back shows the same one.
+  // camera, lens, focal length, aperture, 35 mm equivalent (when it differs), colour profile
+  const cams = [
+    ["iPhone 16 Pro", "Back camera 6.8 mm f/1.78", "6.8", "1.78", "24 mm", "Display P3"],
+    ["Fujifilm X-T5", "16 mm f/2.8", "16", "2.8", "24 mm", "sRGB IEC61966-2.1"],
+    ["Sony A7 IV", "35 mm f/1.4", "35", "1.4", null, "sRGB IEC61966-2.1"],
+    ["Canon R6", "50 mm f/1.8", "50", "1.8", null, "Adobe RGB (1998)"],
+    ["Nikon Z6 II", "85 mm f/1.8", "85", "1.8", null, "sRGB IEC61966-2.1"],
+    ["Ricoh GR III", "18.3 mm f/2.8", "18.3", "2.8", "28 mm", "sRGB IEC61966-2.1"],
+  ];
+  const sizes = [[6000, 4000], [6240, 4160], [4032, 2688], [7728, 5152]];
+
+  function rng(seed) { // mulberry32
+    return () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t ^= t + Math.imul(t ^ t >>> 7, 61 | t);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function scene(seed, id) {
+    const r = rng(seed), pick = a => a[Math.floor(r() * a.length)];
+    const grad = "sk" + id; // gradient id, unique per SVG on the page
+    const hue = Math.floor(r() * 360), night = r() < .25;
+    const sky = night
+      ? [`hsl(${hue} 45% 9%)`, `hsl(${hue + 20} 40% 24%)`]
+      : [`hsl(${hue} 70% ${45 + r() * 20}%)`, `hsl(${hue + 30 + r() * 30} 85% ${70 + r() * 15}%)`];
+    const sunX = 40 + r() * 220, sunY = 25 + r() * 70;
+
+    let out = `<rect width="300" height="200" fill="url(#${grad})"/>`;
+    if (night) {
+      for (let i = 0; i < 40; i++) {
+        out += `<circle cx="${r() * 300}" cy="${r() * 110}" r="${r() * .9 + .2}" fill="#fff" opacity="${.3 + r() * .7}"/>`;
+      }
     }
-    const all = px.length / 4, top = Math.max(...bins[0]);
-    panel.hist = { bins: bins.map(b => b.map(v => v / top)), clip: [bins[0][0] / all, bins[0][255] / all] };
+    const sunFill = night ? "#eef3ff" : `hsl(${hue + 40} 100% 92%)`;
+    out += `<circle cx="${sunX}" cy="${sunY}" r="${10 + r() * 16}" fill="${sunFill}" opacity=".92"/>`;
+
+    const layers = 2 + Math.floor(r() * 3), water = r() < .35, hillHue = hue + 150 + r() * 80;
+    for (let k = 0; k < layers; k++) {
+      const base = 105 + k * 22 + r() * 10, amp = 45 - k * 9, pts = [];
+      for (let x = 0; x <= 300; x += 15 + r() * 25) pts.push(`${x.toFixed(0)} ${(base - r() * amp).toFixed(0)}`);
+      pts.push(`300 ${(base - r() * amp).toFixed(0)}`);
+      const light = night ? 7 + k * 3 : 58 - k * (40 / layers); // far ridges fade toward the sky
+      const sat = night ? 20 : 18 + k * 8;
+      out += `<path d="M0 200 L${pts.join(" L")} L300 200Z" fill="hsl(${hillHue} ${sat}% ${light}%)"/>`;
+    }
+    if (water) {
+      out += `<rect y="160" width="300" height="40" fill="url(#${grad})" opacity=".85"/>`;
+      out += `<rect y="160" width="300" height="1" fill="#fff" opacity=".25"/>`;
+    }
+
+    const cam = pick(cams), [w, h] = pick(sizes);
+    const day = 1 + Math.floor(r() * 28), month = Math.floor(r() * 9);
+    const hour = night ? 21 + Math.floor(r() * 3) : 7 + Math.floor(r() * 11), minute = Math.floor(r() * 60);
+    const svg = `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>` +
+      `<linearGradient id="${grad}" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>` +
+      `</defs>${out}</svg>`;
+    return {
+      svg, cam, night, w, h,
+      mb: (w * h / 1e6 * (.32 + r() * .2)).toFixed(1),
+      date: new Date(2026, month, day, hour, minute).toLocaleString(fvLang, { dateStyle: "medium", timeStyle: "short" }),
+      day: new Date(2026, month, day).toLocaleDateString(fvLang, { dateStyle: "medium" }),
+      exp: night ? pick(["4", "8", "15"]) : pick(["1/125", "1/250", "1/500", "1/1000"]),
+      iso: night ? pick(["800", "1600", "3200"]) : pick(["64", "100", "200"]),
+    };
+  }
+
+  // The viewer window
+  const win = $("win"), photo = $("photo"), fit = photo.parentElement;
+  let n = 41, total = 120, gone = 0, rot = 0, zoom = 1, px = 0, py = 0, cur, toastTimer;
+  const fitPct = () => photo.offsetWidth * devicePixelRatio / cur.w * 100;
+
+  function visual() {
+    const w = photo.offsetWidth * zoom, h = w / 1.5;
+    return rot % 180 ? [h, w] : [w, h];
+  }
+  const larger = () => {
+    const [w, h] = visual();
+    return w > win.clientWidth + 1 || h > win.clientHeight + 1;
+  };
+
+  function layout() {
+    photo.classList.toggle("turned", rot % 180 !== 0);
+    fit.classList.toggle("over", zoom > 1.001);
+    const [w, h] = visual();
+    const maxX = Math.max(0, (w - win.clientWidth) / 2), maxY = Math.max(0, (h - win.clientHeight) / 2);
+    px = Math.max(-maxX, Math.min(maxX, px));
+    py = Math.max(-maxY, Math.min(maxY, py));
+    photo.style.transform = `translate(${px}px, ${py}px) rotate(${rot}deg) scale(${zoom})`;
+    $("s-zoom").textContent = `${Math.round(fitPct() * zoom)} %`;
+  }
+
+  function show(first) { // browsing is instant: no transition between images
+    cur = scene(n * 1009 + gone, "m");
+    photo.innerHTML = cur.svg;
+    rot = 0; zoom = 1; px = py = 0;
+    if (!first) { // the first one is laid out by the ResizeObserver, without forcing a reflow during load
+      photo.style.transition = "none";
+      layout();
+      photo.offsetWidth;
+      photo.style.transition = "";
+    }
+    $("title").textContent = `IMG_${2000 + n}.jpg`;
+    $("count").textContent = `— ${n} / ${total}`;
+    $("s-size").textContent = `${cur.w} × ${cur.h}`;
+    $("s-bytes").textContent = `${cur.mb} MB`;
+    $("s-pos").textContent = `${n} / ${total}`;
+    $("s-date").textContent = cur.date;
+    infoShow();
+  }
+
+  // Info panel (I), as in the app: header with the place, a histogram counted from the picture on screen, then groups
+  // that stay open or closed from image to image. Places and camera details are made up per image, from the same seed.
+  const places = [ // header, Location's full name, latitude, longitude, altitude (none at sea)
+    [T("Andermatt, Switzerland"), T("near Andermatt, Uri, Switzerland"), 46.6356, 8.5939, 1447],
+    [T("Nürnberg-Wetzendorf, Germany"), T("near Nürnberg-Wetzendorf, Bavaria, Germany"), 49.4712, 11.0517, 309],
+    [T("Hallstatt, Austria"), T("near Hallstatt, Upper Austria, Austria"), 47.5622, 13.6493, 511],
+    [T("Tromsø, Norway"), T("near Tromsø, Troms, Norway"), 69.6489, 18.9551, 14],
+    [T("Portree, United Kingdom"), T("near Portree, Scotland, United Kingdom"), 57.4129, -6.1942, 41],
+    [T("Banff, Canada"), T("near Banff, Alberta, Canada"), 51.1784, -115.5708, 1383],
+    [T("North Atlantic, off Gambia"), T("North Atlantic Ocean, off Banjul, Gambia"), 13.3412, -17.2954, null],
+    [T("Sahara, near Algeria"), T("Sahara, near Algeria"), 24.5583, 9.4846, 1094],
+  ];
+  const info = $("info"), plot = $("plot"), curves = $("curves"), bubble = $("bubble");
+  const panel = { open: new Set(["camera", "location"]), rgb: false, since: 0, hist: null, token: 0, clip: -1 };
+  const num = x => x.toLocaleString(fvLang);
+  const icon = (glyph, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#g-${glyph}"/></svg>`;
+  const infoOpen = () => info.classList.contains("open");
+  const stops = () => [...info.querySelectorAll(".mode, .clip, .grp > button, .grp.open .sb, .info > .sb")];
+
+  function details(seed) {
+    const r = rng(seed ^ 0x51ed), pick = a => a[Math.floor(r() * a.length)];
+    return {
+      place: r() < .8 ? pick(places) : null,
+      bias: pick(["−0.7 EV", "−0.3 EV", "+0.3 EV", null, null]),
+      flash: T("No flash"),
+      wb: cur.night ? T("Auto") : pick([T("Auto"), T("Daylight"), T("Cloudy")]),
+      meter: pick([T("Multi-segment"), T("Centre-weighted"), T("Spot")]),
+      rating: r() < .45 ? 2 + Math.floor(r() * 4) : 0,
+      keywords: pick([T("mountains, dusk"), T("lake, hiking"), T("coast, trip"), T("night sky, stars")]),
+      folder: pick(["~/Pictures/Hiking 2026", "~/Pictures/Coast", "~/Desktop/Trip"]),
+      edited: 1 + Math.floor(r() * 3),
+    };
+  }
+
+  function infoShow() {
+    const [model, lens, focal, aperture, eq, profile] = cur.cam;
+    const d = details(n * 1009 + gone), p = d.place, name = `IMG_${2000 + n}.jpg`;
+    const coord = (v, pos, neg) => `${Math.abs(v).toFixed(4)}° ${v < 0 ? neg : pos}`;
+    const row = (k, v) => v ? `<div class="ir"><span>${k}</span><b title="${v}">${v}</b></div>` : "";
+    const button = (glyph, label, say) =>
+      `<div class="ir btns"><button class="sb" data-say="${say}">${icon(glyph)}${label}</button></div>`;
+    const stars = d.rating && "★".repeat(d.rating) + "☆".repeat(5 - d.rating);
+    const altitude = p && p[4] != null ? `${num(p[4])} m` : "";
+    const modified = `${cur.day}, 18:${String(10 + d.edited * 7)}`;
+    const shortProfile = profile.startsWith("sRGB") ? "sRGB" : profile.replace("Display ", "").replace(" (1998)", "");
+
+    $("ihead").innerHTML = `<b title="${name}">${name}</b><small>JPEG · ${num(cur.w)} × ${num(cur.h)} · ${cur.mb} MB</small>` +
+      (p ? `<p>${icon("pin")}${p[0]}</p>` : "");
+
+    const chips = [["bias", d.bias], ["flash", d.flash], ["wb", d.wb], ["meter", d.meter]]
+      .filter(c => c[1])
+      .map(([glyph, text]) => `<span>${icon(glyph)}${text}</span>`)
+      .join("");
+    const tile = (value, label, title) => `<div${title ? ` title="${title}"` : ""}><b>${value}</b><small>${label}</small></div>`;
+    const exposure = `<div class="expo"><div class="tiles">` +
+      tile(cur.exp, icon("timer") + T("sec")) + tile(aperture, T("ƒ stop")) + tile(cur.iso, T("ISO speed")) +
+      tile(focal, icon("lens") + "mm", eq && T("{eq} equivalent", { eq })) +
+      `</div><div class="chips">${chips}</div></div>`;
+
+    const groups = [ // id, title, summary, body
+      ["camera", T("Camera"), model,
+        exposure + row(T("Lens"), lens) + row(T("35 mm equivalent"), eq) + row(T("Taken"), cur.date)],
+      ["image", T("Image"), `${shortProfile} · 8-bit`,
+        row(T("Dimensions"), `${num(cur.w)} × ${num(cur.h)} · ${(cur.w * cur.h / 1e6).toFixed(1)} MP`) +
+        row(T("Colour profile"), profile) + row(T("Bit depth"), T("8 bits per channel"))],
+      p && ["location", T("Location"), altitude,
+        `<div class="pl">${p[1]}</div>` + row(T("Latitude"), coord(p[2], "N", "S")) +
+        row(T("Longitude"), coord(p[3], "E", "W")) + row(T("Altitude"), altitude) +
+        button("map", T("Open in Maps"), T("Maps would open at this spot. Nothing loads before the click."))],
+      stars && ["description", T("Description"), stars,
+        row(T("Keywords"), d.keywords) + row(T("Rating"), stars)],
+      ["file", T("File"), modified,
+        row(T("Folder"), d.folder) + row(T("Modified"), modified) + row(T("Created"), cur.date) +
+        button("folder", T("Show in Finder"), T("Finder would show {name}.", { name }))],
+    ].filter(Boolean);
+
+    // the focused control stays focused when the next image has it, else the focus moves on to the next one
+    const active = document.activeElement, group = info.contains(active) && active.closest(".grp");
+    const had = group && { id: group.dataset.g, index: stops().indexOf(active), button: active.matches(".sb") };
+    $("groups").innerHTML = groups.map(([id, title, summary, body]) => {
+      const open = panel.open.has(id);
+      return `<div class="grp${open ? " open" : ""}" data-g="${id}">
+        <button aria-expanded="${open}">${icon(id)}<b>${title}</b><span>${summary}</span>${icon("next", "ic chev")}</button>
+        <div class="gbody"><div>${body}</div></div></div>`;
+    }).join("");
+    if (had) {
+      const same = info.querySelector(`[data-g="${had.id}"] ${had.button ? ".sb" : "> button"}`);
+      (same || stops()[had.index] || $("mode")).focus({ preventScroll: true });
+    }
+
+    // the next picture's histogram rises from the baseline once counted, unless the panel is only just opening
+    panel.hist = null;
     drawHist();
-    if (curves.style.transform) { curves.getBoundingClientRect(); curves.classList.add("rising"); curves.style.transform = ""; }
-  }).catch(() => {}); // a browser that won't draw it shows the plot empty
-}
-const clipText = (i, f) => T(i ? "Highlights: {pct} % clipped" : "Shadows: {pct} % clipped", { pct: (f * 100).toLocaleString(fvLang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
-function drawHist() {
-  const h = panel.hist, line = b => Array.from(b, (v, i) => `${i ? "L" : "M"}${i} ${(60 * (1 - Math.min(1, v))).toFixed(1)}`).join("");
-  ["h-lum", "h-r", "h-g", "h-b"].forEach((id, i) => $(id).setAttribute("d", h ? line(h.bins[i]) : ""));
-  $("h-fill").setAttribute("d", h ? line(h.bins[0]) + "L255 60L0 60Z" : "");
-  $("h-rgb").setAttribute("display", panel.rgb ? "inline" : "none");
-  info.querySelectorAll(".clip").forEach((c, i) => c.classList.toggle("on", !!h && h.clip[i] > .001));
-  bubble.hidden = !h || panel.clip < 0;
-  if (h && panel.clip >= 0) { bubble.textContent = clipText(panel.clip, h.clip[panel.clip]); bubble.classList.toggle("end", panel.clip === 1); }
-  const clipped = h ? [0, 1].filter(i => h.clip[i] > .001).map(i => clipText(i, h.clip[i])).join(", ") || T("nothing clipped") : "";
-  plot.setAttribute("aria-label", (panel.rgb ? T("RGB histogram") : T("Luminance histogram")) + (clipped && ", " + clipped));
-}
-function setMode(rgb) {
-  panel.rgb = rgb; $("mode").setAttribute("aria-label", rgb ? T("Histogram mode: RGB") : T("Histogram mode: Luminance"));
-  $("mode").querySelectorAll("span").forEach(s => s.classList.toggle("on", (s.dataset.m === "rgb") === rgb));
-  drawHist();
-}
-function infoToggle() {
-  const open = info.classList.toggle("open");
-  $("infobtn").setAttribute("aria-pressed", open);
-  if (open) { panel.since = performance.now(); curves.classList.remove("rising"); curves.style.transform = ""; count(cur.svg); }
-  else if (info.contains(document.activeElement)) win.focus({ preventScroll: true }); // the focus goes back to the picture
-}
-const stops = () => [...info.querySelectorAll(".mode, .clip, .grp > button, .grp.open .sb, .info > .sb")];
-function keyFocus(el) { // Tab: the ring shows, and the panel scrolls the control into view
-  info.classList.add("kb"); el.focus({ preventScroll: true });
-  const p = info.getBoundingClientRect(), b = el.getBoundingClientRect(), d = b.top < p.top + 16 ? b.top - p.top - 16 : b.bottom > p.bottom - 16 ? b.bottom - p.bottom + 16 : 0;
-  if (d) info.scrollBy({ top: d, behavior: calm.matches ? "auto" : "smooth" });
-}
-info.addEventListener("pointerdown", () => info.classList.remove("kb")); // a click focuses without the ring
-info.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.id === "mode") setMode(e.target.dataset.m ? e.target.dataset.m === "rgb" : !panel.rgb);
-  else if (b.classList.contains("clip")) { panel.clip = panel.clip === +b.dataset.c ? -1 : +b.dataset.c; drawHist(); }
-  else if (b.dataset.say) toast(b.dataset.say, 2000);
-  else { const g = b.parentElement, id = g.dataset.g, on = !panel.open.has(id);
-    on ? panel.open.add(id) : panel.open.delete(id); g.classList.toggle("open", on); b.setAttribute("aria-expanded", on); }
-});
-// Tab from the picture enters the panel, past either end it returns; Esc returns; ← → switch the histogram mode.
-function panelKey(e) {
-  const a = document.activeElement, inside = info.contains(a);
-  if (e.key === "Tab" && infoOpen() && (a === win || inside) && !(a === win && e.shiftKey)) { // ⇧Tab from the picture leaves the demo
-    const list = stops(), next = a === win ? list[0] : list[list.indexOf(a) + (e.shiftKey ? -1 : 1)];
-    next ? keyFocus(next) : win.focus({ preventScroll: true });
+    if (!infoOpen()) return;
+    if (!calm.matches && performance.now() - panel.since > 180) {
+      curves.classList.remove("rising");
+      curves.style.transform = "scaleY(0)";
+    }
+    count(cur.svg);
+  }
+
+  // Counts 256 levels per channel from the picture as drawn, at 150 × 100 (as the app counts the screen-size decode).
+  const histCanvas = document.createElement("canvas");
+  histCanvas.width = 150;
+  histCanvas.height = 100;
+  const histContext = histCanvas.getContext("2d", { willReadFrequently: true });
+
+  function count(svg) {
+    const img = new Image(), token = ++panel.token;
+    img.src = "data:image/svg+xml," +
+      encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" '));
+    img.decode().then(() => {
+      if (token !== panel.token) return; // a newer picture came first
+      histContext.drawImage(img, 0, 0, 150, 100);
+      const px = histContext.getImageData(0, 0, 150, 100).data, bins = [0, 1, 2, 3].map(() => new Float32Array(256));
+      for (let i = 0; i < px.length; i += 4) {
+        bins[0][Math.round(.2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2])]++; // Rec. 709 luminance
+        bins[1][px[i]]++;
+        bins[2][px[i + 1]]++;
+        bins[3][px[i + 2]]++;
+      }
+      const all = px.length / 4, top = Math.max(...bins[0]);
+      panel.hist = { bins: bins.map(b => b.map(v => v / top)), clip: [bins[0][0] / all, bins[0][255] / all] };
+      drawHist();
+      if (curves.style.transform) {
+        curves.getBoundingClientRect();
+        curves.classList.add("rising");
+        curves.style.transform = "";
+      }
+    }).catch(() => {}); // a browser that won't draw it shows the plot empty
+  }
+
+  const clipText = (i, f) => T(i ? "Highlights: {pct} % clipped" : "Shadows: {pct} % clipped",
+    { pct: (f * 100).toLocaleString(fvLang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+
+  function drawHist() {
+    const h = panel.hist;
+    const line = b => Array.from(b, (v, i) => `${i ? "L" : "M"}${i} ${(60 * (1 - Math.min(1, v))).toFixed(1)}`).join("");
+    ["h-lum", "h-r", "h-g", "h-b"].forEach((id, i) => $(id).setAttribute("d", h ? line(h.bins[i]) : ""));
+    $("h-fill").setAttribute("d", h ? line(h.bins[0]) + "L255 60L0 60Z" : "");
+    $("h-rgb").setAttribute("display", panel.rgb ? "inline" : "none");
+    info.querySelectorAll(".clip").forEach((c, i) => c.classList.toggle("on", !!h && h.clip[i] > .001));
+    bubble.hidden = !h || panel.clip < 0;
+    if (h && panel.clip >= 0) {
+      bubble.textContent = clipText(panel.clip, h.clip[panel.clip]);
+      bubble.classList.toggle("end", panel.clip === 1);
+    }
+    const clipped = h ? [0, 1].filter(i => h.clip[i] > .001).map(i => clipText(i, h.clip[i])).join(", ") || T("nothing clipped") : "";
+    plot.setAttribute("aria-label", (panel.rgb ? T("RGB histogram") : T("Luminance histogram")) + (clipped && ", " + clipped));
+  }
+
+  function setMode(rgb) {
+    panel.rgb = rgb;
+    $("mode").setAttribute("aria-label", rgb ? T("Histogram mode: RGB") : T("Histogram mode: Luminance"));
+    $("mode").querySelectorAll("span").forEach(s => s.classList.toggle("on", (s.dataset.m === "rgb") === rgb));
+    drawHist();
+  }
+
+  function infoToggle() {
+    const open = info.classList.toggle("open");
+    $("infobtn").setAttribute("aria-pressed", open);
+    if (open) {
+      panel.since = performance.now();
+      curves.classList.remove("rising");
+      curves.style.transform = "";
+      count(cur.svg);
+    } else if (info.contains(document.activeElement)) {
+      win.focus({ preventScroll: true }); // the focus goes back to the picture
+    }
+  }
+
+  function keyFocus(el) { // Tab: the ring shows, and the panel scrolls the control into view
+    info.classList.add("kb");
+    el.focus({ preventScroll: true });
+    const p = info.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const by = b.top < p.top + 16 ? b.top - p.top - 16 : b.bottom > p.bottom - 16 ? b.bottom - p.bottom + 16 : 0;
+    if (by) info.scrollBy({ top: by, behavior: ease() });
+  }
+
+  info.addEventListener("pointerdown", () => info.classList.remove("kb")); // a click focuses without the ring
+  info.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "mode") {
+      setMode(e.target.dataset.m ? e.target.dataset.m === "rgb" : !panel.rgb);
+    } else if (b.classList.contains("clip")) {
+      panel.clip = panel.clip === +b.dataset.c ? -1 : +b.dataset.c;
+      drawHist();
+    } else if (b.dataset.say) {
+      toast(b.dataset.say, 2000);
+    } else { // a group's header
+      const group = b.parentElement, id = group.dataset.g, open = !panel.open.has(id);
+      open ? panel.open.add(id) : panel.open.delete(id);
+      group.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", open);
+    }
+  });
+
+  // Tab from the picture enters the panel, past either end it returns; Esc returns; ← → switch the histogram mode.
+  function panelKey(e) {
+    const active = document.activeElement, inside = info.contains(active);
+    if (e.key === "Tab" && infoOpen() && (active === win || inside) && !(active === win && e.shiftKey)) { // ⇧Tab from the picture leaves the demo
+      const list = stops(), next = active === win ? list[0] : list[list.indexOf(active) + (e.shiftKey ? -1 : 1)];
+      next ? keyFocus(next) : win.focus({ preventScroll: true });
+      return true;
+    }
+    if (!inside) return false;
+    if (e.key === "Escape") {
+      win.focus({ preventScroll: true });
+      return true;
+    }
+    if (active.id === "mode" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      setMode(!panel.rgb);
+      return true;
+    }
+    return false;
+  }
+
+  function toast(msg, ms = 1200) {
+    $("toast").textContent = msg;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").classList.remove("show"), ms);
+  }
+
+  let turnTimer;
+  function turn(by) { // rotation eases in and out over 160 ms; zoom eases out over 120 ms
+    photo.classList.add("turning");
+    rot += by;
+    layout();
+    clearTimeout(turnTimer);
+    turnTimer = setTimeout(() => photo.classList.remove("turning"), 170);
+  }
+  function setZoom(z) {
+    const f = fitPct();
+    zoom = Math.min(1600 / f, Math.max(5 / f, z));
+    layout();
+  }
+  function pan(dx, dy) {
+    px -= dx;
+    py -= dy;
+    layout();
+  }
+  const step = () => win.clientWidth * .15;
+
+  // Easter egg: flip fast enough and the demo notices.
+  let flips = [], bragged = false;
+  function flipped() {
+    const now = performance.now();
+    flips = flips.filter(t => now - t < 2500);
+    flips.push(now);
+    if (!bragged && flips.length >= 18) {
+      bragged = true;
+      toast(T("Still no spinner. Told you."), 2000);
+    }
+  }
+
+  const actions = {
+    next() {
+      if (n < total) { n++; show(); flipped(); }
+      else toast(T("End of the folder. The app would offer the next one."));
+    },
+    prev() {
+      if (n > 1) { n--; show(); flipped(); }
+      else toast(T("That’s the first one."));
+    },
+    first() { n = 1; show(); },
+    last() { n = total; show(); },
+    // arrows pan an image larger than the window, as in the app; Space and Backspace always browse
+    ArrowRight() { larger() ? pan(step(), 0) : actions.next(); },
+    ArrowLeft() { larger() ? pan(-step(), 0) : actions.prev(); },
+    ArrowDown() { larger() ? pan(0, step()) : actions.next(); },
+    ArrowUp() { larger() ? pan(0, -step()) : actions.prev(); },
+    r() { turn(90); },
+    l() { turn(-90); },
+    "+"() { setZoom(zoom * 1.1); },
+    "-"() { setZoom(zoom / 1.1); },
+    "1"() { setZoom(100 / fitPct()); },
+    "0"() { zoom = 1; px = py = 0; layout(); },
+    i() { infoToggle(); },
+    f() { lights.max(); },
+    Escape() { win.classList.contains("max") ? lights.max() : toast(T("Esc never quits Featherview. Not even here.")); },
+    "?"() { toast(T("Try → ← R L + − 0 1 I ⌦"), 2200); },
+    Delete() {
+      if (total < 2) return toast(T("That’s the last one in this demo"));
+      toast(T("Moved to Trash (the pretend one)"));
+      total--;
+      gone++;
+      if (n > total) n = total;
+      show();
+    },
+  };
+  const alias = {
+    " ": "next", PageDown: "next", Backspace: "prev", PageUp: "prev", Home: "first", End: "last",
+    "=": "+", "−": "-", R: "r", L: "l", I: "i", F: "f", Enter: "f",
+  };
+  function press(key) {
+    key = alias[key] || key;
+    if (!Object.hasOwn(actions, key)) return false;
+    actions[key]();
+    const cap = document.querySelector(`.hint [data-k="${CSS.escape(key)}"] kbd`);
+    if (cap) flash(cap);
+    if (key === "ArrowRight") flash(document.querySelector(".hk"));
     return true;
   }
-  if (!inside) return false;
-  if (e.key === "Escape") { win.focus({ preventScroll: true }); return true; }
-  if (a.id === "mode" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { setMode(!panel.rgb); return true; }
-  return false;
-}
-function toast(msg, ms = 1200) {
-  $("toast").textContent = msg; $("toast").classList.add("show");
-  clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("show"), ms);
-}
-function turn(d) { // rotation eases in and out over 160 ms; zoom eases out over 120 ms
-  photo.classList.add("turning"); rot += d; layout();
-  clearTimeout(turn.t); turn.t = setTimeout(() => photo.classList.remove("turning"), 170);
-}
-function setZoom(z) { const f = fitPct(); zoom = Math.min(1600 / f, Math.max(5 / f, z)); layout(); }
-function pan(dx, dy) { px -= dx; py -= dy; layout(); }
-const step = () => win.clientWidth * .15;
-// Easter egg: flip fast enough and the demo notices.
-let flips = [], bragged = false;
-function flipped() {
-  const t = performance.now(); flips = flips.filter(x => t - x < 2500); flips.push(t);
-  if (!bragged && flips.length >= 18) { bragged = true; toast(T("Still no spinner. Told you."), 2000); }
-}
-const actions = {
-  next() { if (n < total) { n++; show(); flipped(); } else toast(T("End of the folder. The app would offer the next one.")); },
-  prev() { if (n > 1) { n--; show(); flipped(); } else toast(T("That’s the first one.")); },
-  first() { n = 1; show(); }, last() { n = total; show(); },
-  // arrows pan an image larger than the window, as in the app; Space and Backspace always browse
-  ArrowRight() { larger() ? pan(step(), 0) : actions.next(); }, ArrowLeft() { larger() ? pan(-step(), 0) : actions.prev(); },
-  ArrowDown() { larger() ? pan(0, step()) : actions.next(); }, ArrowUp() { larger() ? pan(0, -step()) : actions.prev(); },
-  r() { turn(90); }, l() { turn(-90); },
-  "+"() { setZoom(zoom * 1.1); }, "-"() { setZoom(zoom / 1.1); }, "1"() { setZoom(100 / fitPct()); }, "0"() { zoom = 1; px = py = 0; layout(); },
-  i() { infoToggle(); },
-  f() { lights.max(); },
-  Escape() { win.classList.contains("max") ? lights.max() : toast(T("Esc never quits Featherview. Not even here.")); },
-  "?"() { toast(T("Try → ← R L + − 0 1 I ⌦"), 2200); },
-  Delete() { if (total < 2) return toast(T("That’s the last one in this demo")); toast(T("Moved to Trash (the pretend one)")); total--; gone++; if (n > total) n = total; show(); },
-};
-const alias = { " ":"next", PageDown:"next", Backspace:"prev", PageUp:"prev", Home:"first", End:"last", "=":"+", "−":"-", R:"r", L:"l", I:"i", F:"f", Enter:"f" };
-function press(k) {
-  k = alias[k] || k;
-  if (!Object.hasOwn(actions, k)) return false;
-  actions[k]();
-  const cap = document.querySelector(`.hint [data-k="${CSS.escape(k)}"] kbd`);
-  if (cap) { cap.classList.add("hit"); setTimeout(() => cap.classList.remove("hit"), 140); }
-  if (k === "ArrowRight") { const hk = document.querySelector(".hk"); hk.classList.add("hit"); setTimeout(() => hk.classList.remove("hit"), 140); }
-  return true;
-}
-// Traffic lights: close pops right back, minimise parks it in the Dock, green goes full screen.
-const calm = matchMedia("(prefers-reduced-motion: reduce)"), dock = $("adock");
-const lights = {
-  close() {
-    if (win.classList.contains("poof")) return;
-    if (win.classList.contains("max")) lights.max();
-    win.classList.add("poof");
-    setTimeout(() => { win.classList.remove("poof"); toast(T("Closed. And reopened before you noticed."), 2000); }, calm.matches ? 0 : 420);
-  },
-  mini() {
-    if (win.classList.contains("max")) lights.max();
-    $("dockthumb").innerHTML = scene(n * 1009 + gone, "d").svg;
-    win.classList.add("mini"); win.inert = true;
-    dock.classList.add("show"); dock.inert = false;
-    setTimeout(() => $("dockmin").focus({ preventScroll: true }), calm.matches ? 0 : 200); // visible only after its delay
-  },
-  restore() {
-    win.classList.remove("mini"); win.inert = false;
-    dock.classList.remove("show"); dock.inert = true; win.focus({ preventScroll: true });
-  },
-  max() {
-    const on = win.classList.toggle("max");
-    win.classList.remove("peek");
-    document.documentElement.style.overflow = on ? "hidden" : "";
-    // Real full screen where the browser allows it; filling the page stays as the fallback (iPhone Safari).
-    if (on) win.requestFullscreen?.().catch(() => {});
-    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+
+  // Traffic lights: close pops right back, minimise parks it in the Dock, green goes full screen.
+  const dock = $("adock");
+  const lights = {
+    close() {
+      if (win.classList.contains("poof")) return;
+      if (win.classList.contains("max")) lights.max();
+      win.classList.add("poof");
+      setTimeout(() => {
+        win.classList.remove("poof");
+        toast(T("Closed. And reopened before you noticed."), 2000);
+      }, calm.matches ? 0 : 420);
+    },
+    mini() {
+      if (win.classList.contains("max")) lights.max();
+      $("dockthumb").innerHTML = scene(n * 1009 + gone, "d").svg;
+      win.classList.add("mini");
+      win.inert = true;
+      dock.classList.add("show");
+      dock.inert = false;
+      setTimeout(() => $("dockmin").focus({ preventScroll: true }), calm.matches ? 0 : 200); // visible only after its delay
+    },
+    restore() {
+      win.classList.remove("mini");
+      win.inert = false;
+      dock.classList.remove("show");
+      dock.inert = true;
+      win.focus({ preventScroll: true });
+    },
+    max() {
+      const on = win.classList.toggle("max");
+      win.classList.remove("peek");
+      document.documentElement.style.overflow = on ? "hidden" : "";
+      // Real full screen where the browser allows it; filling the page stays as the fallback (iPhone Safari).
+      if (on) win.requestFullscreen?.().catch(() => {});
+      else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      win.focus({ preventScroll: true });
+      toast(on ? T("All yours. Esc or F to come back.") : T("Back in the page."), 1600);
+    },
+  };
+  win.addEventListener("mousemove", e =>
+    win.classList.toggle("peek", win.classList.contains("max") && e.clientY - win.getBoundingClientRect().top < 64));
+  win.addEventListener("mouseleave", () => win.classList.remove("peek"));
+  // Esc in full screen is the browser's: it leaves full screen without a key event, so follow it.
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && win.classList.contains("max")) lights.max();
+  });
+  document.querySelectorAll("[data-light]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    lights[b.dataset.light]();
+  }));
+  $("dockapp").addEventListener("click", lights.restore);
+  $("dockmin").addEventListener("click", lights.restore);
+  // Safari is running and its window is this page: clicking it, or its minimised window, brings the page back to the top.
+  const toTop = () => scrollTo({ top: 0, behavior: ease() });
+  $("docksafari").addEventListener("click", toTop);
+  $("docksite").addEventListener("click", toTop);
+  document.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => press(b.dataset.k)));
+
+  // Keys work page-wide while the demo is visible; keys that scroll the page only act when the window has focus.
+  const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  const pageKeys = [" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", "Escape", "Enter"];
+  let konamiAt = 0, visible = true;
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(win);
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if ($("firstopen").open) return; // the first-open dialog keeps its keys
+    // The old cheat code, for old hands. ↑↑↑ still counts as the start.
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    konamiAt = key === konami[konamiAt] ? konamiAt + 1 : key === "ArrowUp" ? (konamiAt === 2 ? 2 : 1) : 0;
+    if (konamiAt === konami.length) {
+      konamiAt = 0;
+      toast(T("Cheat code accepted. It was already this fast."), 2600);
+      return;
+    }
+    if (win.inert) return; // minimised: the Dock restores it
+    if (panelKey(e)) return e.preventDefault();
+    const focused = win.contains(document.activeElement);
+    if (!focused && (!visible || pageKeys.includes(e.key))) return;
+    if (document.activeElement.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return; // the button's own click handles it
+    if (press(e.key)) e.preventDefault();
+  });
+  new ResizeObserver(() => cur && layout()).observe(fit); // the fit area also changes when the info panel opens
+  show(true);
+
+  // Speed section: the key presses itself, the next photo is simply there. Click it too.
+  const snapKey = $("snapkey"), snapFrame = $("snapframe");
+  let snapN = 0, snapSeen = false;
+  function snap() {
+    snapFrame.innerHTML = scene(5003 + snapN++ * 77, "s").svg;
+    flash(snapKey);
+  }
+  snap();
+  snapKey.addEventListener("click", snap);
+  new IntersectionObserver(([e]) => snapSeen = e.isIntersecting).observe(snapFrame);
+  setInterval(() => { if (snapSeen && !calm.matches && !document.hidden) snap(); }, 1500);
+  $("jump").addEventListener("click", () => {
+    win.scrollIntoView({ block: "center", behavior: ease() });
     win.focus({ preventScroll: true });
-    toast(on ? T("All yours. Esc or F to come back.") : T("Back in the page."), 1600);
-  },
-};
-win.addEventListener("mousemove", e => win.classList.toggle("peek", win.classList.contains("max") && e.clientY - win.getBoundingClientRect().top < 64));
-win.addEventListener("mouseleave", () => win.classList.remove("peek"));
-// Esc in full screen is the browser's: it leaves full screen without a key event, so follow it.
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && win.classList.contains("max")) lights.max(); });
-document.querySelectorAll("[data-light]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); lights[b.dataset.light](); }));
-$("dockapp").addEventListener("click", lights.restore);
-$("dockmin").addEventListener("click", lights.restore);
-// Safari is running and its window is this page: clicking it, or its minimised window, brings the page back to the top.
-const toSite = () => scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
-$("docksafari").addEventListener("click", toSite);
-$("docksite").addEventListener("click", toSite);
-document.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => press(b.dataset.k)));
-// The old cheat code, for old hands.
-const konami = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
-let kpos = 0;
-// Keys work page-wide while the demo is visible; keys that scroll the page only act when the window has focus.
-let visible = true;
-new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(win);
-document.addEventListener("keydown", e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if ($("firstopen").open) return; // the first-open dialog keeps its keys
-  const kk = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  kpos = kk === konami[kpos] ? kpos + 1 : kk === "ArrowUp" ? (kpos === 2 ? 2 : 1) : 0; // ↑↑↑ still counts as the start
-  if (kpos === konami.length) { kpos = 0; toast(T("Cheat code accepted. It was already this fast."), 2600); return; }
-  if (win.inert) return; // minimised: the Dock restores it
-  if (panelKey(e)) return e.preventDefault();
-  const focused = win.contains(document.activeElement);
-  if (!focused && (!visible || [" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", "Escape", "Enter"].includes(e.key))) return;
-  if (document.activeElement.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return; // the button's own click handles it
-  if (press(e.key)) e.preventDefault();
-});
-new ResizeObserver(() => cur && layout()).observe(fit); // the fit area also changes when the info panel opens
-show(true);
+    toast(T("Go on. Hold →."), 1800);
+  });
 
-// Speed section: the key presses itself, the next photo is simply there. Click it too.
-const snapKey = $("snapkey"), snapFrame = $("snapframe");
-let snapN = 0, snapSeen = false;
-function snap() {
-  snapFrame.innerHTML = scene(5003 + snapN++ * 77, "s").svg;
-  snapKey.classList.add("hit"); setTimeout(() => snapKey.classList.remove("hit"), 140);
-}
-snap(); snapKey.addEventListener("click", snap);
-new IntersectionObserver(([e]) => snapSeen = e.isIntersecting).observe(snapFrame);
-setInterval(() => { if (snapSeen && !calm.matches && !document.hidden) snap(); }, 1500);
-$("jump").addEventListener("click", () => {
-  win.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
-  win.focus({ preventScroll: true }); toast(T("Go on. Hold →."), 1800);
-});
+  // First-open help: opens after Download (the download goes on) or from the "how" link.
+  const firstOpen = $("firstopen");
+  function openFirst(heading) {
+    $("firsthead").textContent = heading;
+    firstOpen.showModal();
+    firstOpen.querySelector("[role=tabpanel]:not([hidden]) .copy").focus();
+  }
+  $("dl").addEventListener("click", () => openFirst(T("Downloading. Before you open it the first time:")));
+  $("howto").addEventListener("click", () => openFirst(T("Opening it the first time")));
+  $("firstclose").addEventListener("click", () => firstOpen.close());
+  firstOpen.addEventListener("click", e => { if (e.target === firstOpen) firstOpen.close(); }); // a click on the backdrop
 
-// First-open help: opens after Download (the download goes on) or from "how ↓"; the note's line stays for when it's closed.
-function firstOpen(show, heading) {
-  const d = $("firstopen");
-  if (!show) return d.close();
-  if (heading) $("firsthead").textContent = heading;
-  d.showModal(); d.querySelector("[role=tabpanel]:not([hidden]) .copy").focus();
-}
-$("dl").addEventListener("click", () => firstOpen(true, T("Downloading. Before you open it the first time:")));
-$("howto").addEventListener("click", () => firstOpen(true, T("Opening it the first time")));
-$("firstclose").addEventListener("click", () => firstOpen(false));
-$("firstopen").addEventListener("click", e => { if (e.target === e.currentTarget) firstOpen(false); }); // a click on the backdrop
-const tabs = [...document.querySelectorAll('.first [role="tab"]')];
-const pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; }); t.focus(); };
-tabs.forEach((t, i) => { t.addEventListener("click", () => pick(t)); t.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); pick(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]); } }); });
-document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); } catch { getSelection().selectAllChildren(b.querySelector("code")); return; }
-  b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 2000);
-}));
+  const tabs = [...document.querySelectorAll('.first [role="tab"]')];
+  function selectTab(tab) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    }
+    tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      e.stopPropagation();
+      selectTab(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]);
+    });
+  });
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+    } catch {
+      getSelection().selectAllChildren(b.querySelector("code"));
+      return;
+    }
+    b.classList.add("done");
+    setTimeout(() => b.classList.remove("done"), 2000);
+  }));
 
-// The batch window's image list and preview reuse the same generated landscapes.
-[["IMG_4102.HEIC", "4032 × 3024 · 2.1 MB"], ["IMG_4103.HEIC", "4032 × 3024 · 1.9 MB"], ["DSC00118.ARW", "6000 × 4000 · 24.6 MB"], ["IMG_4107.DNG", "4032 × 3024 · 12.3 MB"], ["IMG_4108.HEIC", "3024 × 4032 · 2.4 MB"], ["scan-01.tif", "2550 × 3300 · 4.8 MB"]].forEach(([name, size], i) => {
-  const s = scene(7001 + i * 31, "b" + i), row = document.createElement("div");
-  row.className = "bimg" + (i ? "" : " sel");
-  row.innerHTML = `<i>${s.svg}</i><div><div>${name}</div><div class="m">${size}</div></div>`;
-  $("bimgs").append(row);
-  if (i) return;
-  $("pv-a").innerHTML = scene(7001, "pa").svg; $("pv-b").innerHTML = scene(7001, "pb").svg;
-});
+  // The batch window's image list and preview reuse the same generated landscapes.
+  const batch = [
+    ["IMG_4102.HEIC", "4032 × 3024 · 2.1 MB"], ["IMG_4103.HEIC", "4032 × 3024 · 1.9 MB"],
+    ["DSC00118.ARW", "6000 × 4000 · 24.6 MB"], ["IMG_4107.DNG", "4032 × 3024 · 12.3 MB"],
+    ["IMG_4108.HEIC", "3024 × 4032 · 2.4 MB"], ["scan-01.tif", "2550 × 3300 · 4.8 MB"],
+  ];
+  batch.forEach(([name, size], i) => {
+    const row = document.createElement("div");
+    row.className = "bimg" + (i ? "" : " sel");
+    row.innerHTML = `<i>${scene(7001 + i * 31, "b" + i).svg}</i><div><div>${name}</div><div class="m">${size}</div></div>`;
+    $("bimgs").append(row);
+  });
+  $("pv-a").innerHTML = scene(7001, "pa").svg;
+  $("pv-b").innerHTML = scene(7001, "pb").svg;
 
-// The Hubble clip loads and plays only while it's on screen; with reduced motion it waits for its controls.
-for (const clip of [$("hubble"), $("vspreview")]) {
-  if (calm.matches) clip.controls = true;
-  else new IntersectionObserver(([e]) => e.isIntersecting ? clip.play().catch(() => clip.controls = true) : clip.pause(), { threshold:.4 }).observe(clip);
-}
+  // The Hubble clip loads and plays only while it's on screen; with reduced motion it waits for its controls.
+  for (const clip of [$("hubble"), $("vspreview")]) {
+    if (calm.matches) clip.controls = true;
+    else new IntersectionObserver(([e]) => e.isIntersecting ? clip.play().catch(() => clip.controls = true) : clip.pause(),
+      { threshold: .4 }).observe(clip);
+  }
 });
 </script>
 </body>
