@@ -14,7 +14,7 @@
  "firstopen.3": "Featherview’u Uygulamalar’a sürükle, sonra bunu bir kez Terminal’e yapıştır. Yönetici olsun olmasın her hesapta çalışır.",
  "firstopen.5": "Yöneticiysen: Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç da işini görür.",
  "firstopen.6": "Ya da Homebrew ile kur, hemen açılır:",
- "firstopen.8": "Neden fazladan adım? Featherview boş zamanlarımda yapılıyor ve bedavaya veriliyor. macOS’in onu doğrudan açması için Apple’ın onayı (notarization) gerekiyor, bu da her yıl $99 tutuyor. Şimdiye kadar $99’un <span data-keep=\"\">0</span>’ı karşılandı. Featherview işine yaradıysa bu ücrete bir katkı bizim için çok şey ifade eder, tek seferlik $5 bile. Ücret ödenince bu adım herkes için ortadan kalkar. Her durumda denediğin için sağ ol.",
+ "firstopen.8": "Neden fazladan adım? Featherview boş zamanlarımda yapılıyor ve bedavaya veriliyor. macOS’in onu doğrudan açması için Apple’ın onayı (notarization) gerekiyor, bu da her yıl $99 tutuyor. Featherview işine yaradıysa bu ücrete bir katkı bizim için çok şey ifade eder, tek seferlik $5 bile. Ücret ödenince bu adım herkes için ortadan kalkar. Her durumda denediğin için sağ ol.",
  "firstopen.9": "Ücrete Destek Ol",
  "firstopen.10": "Şirketler için: yılın bedelini tek seferde ödeyin, e-postayla anlaştıktan sonra logonuz ve bağlantınız bir yıl boyunca Featherview’in Hakkında penceresinde, bu sayfada ve her sürümün notlarında yer alsın. Yalnızca logo ve bağlantı: uygulamaya asla kod, SDK ya da takip eklenmez. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Noter onayına sponsor olun</a>",
  "info.1": "Histogram",

@@ -14,7 +14,7 @@
  "firstopen.3": "Træk Featherview over i Programmer, og sæt så denne linje ind i Terminal, én gang. Det virker på enhver konto, med eller uden administratorrettigheder.",
  "firstopen.5": "Administrator? Systemindstillinger › Anonymitet og sikkerhed › Åbn alligevel virker også.",
  "firstopen.6": "Eller installer med Homebrew, som åbner den med det samme:",
- "firstopen.8": "Hvorfor det ekstra trin? Featherview er lavet i min fritid og gives væk gratis. For at macOS kan åbne den med det samme, skal Apple notarbekræfte den, og det koster $99 om året. Indtil videre er <span data-keep=\"\">0</span> af 99 dækket. Hvis Featherview gør gavn for dig, vil et bidrag til gebyret betyde rigtig meget, også bare $5 én gang, og når gebyret er betalt, forsvinder dette trin for alle. Tak, fordi du prøver den, uanset hvad.",
+ "firstopen.8": "Hvorfor det ekstra trin? Featherview er lavet i min fritid og gives væk gratis. For at macOS kan åbne den med det samme, skal Apple notarbekræfte den, og det koster $99 om året. Hvis Featherview gør gavn for dig, vil et bidrag til gebyret betyde rigtig meget, også bare $5 én gang, og når gebyret er betalt, forsvinder dette trin for alle. Tak, fordi du prøver den, uanset hvad.",
  "firstopen.9": "Hjælp med at betale gebyret",
  "firstopen.10": "Til virksomheder: Betal året på én gang, og når vi er blevet enige på mail, står jeres logo og link i et år i Featherviews Om-vindue, på denne side og i noterne til hver udgivelse. Kun logo og link: Ingen kode, SDK eller tracking kommer nogensinde ind i appen. <a href=\"https://github.com/sponsors/mynetx?frequency=one-time\">Sponsorér notariseringen</a>",
  "info.1": "Histogram",
