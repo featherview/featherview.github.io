@@ -9,7 +9,7 @@
  "page.8": "Kliknij dwukrotnie zdjęcie, naciśnij →. Podgląd zostaje przy tym jednym zdjęciu, a Featherview przejdzie przez cały folder, po jakieś 20 ms na zdjęcie. Darmowa przeglądarka obrazków z otwartym kodem na Maca: odrzuty do Kosza, resztę przekonwertuj wsadowo.",
  "download": "Pobierz <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Obserwuj na GitHubie",
- "page.10": "Za darmo i z otwartym kodem, na macOS Sonoma i nowszym. Pierwsze otwarcie wymaga jednej linijki w Terminalu:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">jak ↓</button>",
+ "page.10": "Za darmo i z otwartym kodem, na macOS Sonoma i nowszym. Pierwsze otwarcie wymaga jednej linijki w Terminalu:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">jak</button>",
  "firstopen.1": "Pierwsze otwarcie",
  "firstopen.3": "Przeciągnij Featherview do Programów, a potem raz wklej to do Terminala. Działa na każdym koncie, z uprawnieniami administratora lub bez.",
  "firstopen.5": "Jesteś administratorem? Ustawienia systemowe › Prywatność i ochrona › Otwórz mimo to też zadziała.",

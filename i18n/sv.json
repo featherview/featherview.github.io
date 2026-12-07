@@ -9,7 +9,7 @@
  "page.8": "Dubbelklicka på ett foto, tryck →. Förhandsvisning stannar på det ena fotot; Featherview går igenom hela mappen, ungefär 20 ms per foto. En gratis bildvisare med öppen källkod för Mac: släng nitlotterna, batchkonvertera de bästa.",
  "download": "Ladda ner <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Följ på GitHub",
- "page.10": "Gratis och med öppen källkod, för macOS Sonoma och senare. Första öppningen kräver en rad i Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">så här ↓</button>",
+ "page.10": "Gratis och med öppen källkod, för macOS Sonoma och senare. Första öppningen kräver en rad i Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">så här</button>",
  "firstopen.1": "Första gången du öppnar den",
  "firstopen.3": "Dra Featherview till Program och klistra sedan in det här i Terminal, en enda gång. Fungerar på alla konton, administratör eller inte.",
  "firstopen.5": "Administratör? Systeminställningar › Integritet och säkerhet › Öppna ändå fungerar också.",

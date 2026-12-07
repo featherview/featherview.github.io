@@ -9,7 +9,7 @@
  "page.8": "Fes doble clic en una foto i prem →. Previsualització es queda en aquella única foto; Featherview recorre tota la carpeta, a uns 20 ms per foto. Un visor d’imatges lliure i de codi obert per al Mac: descarta les dolentes, converteix per lots les bones.",
  "download": "Baixa <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Segueix-nos a GitHub",
- "page.10": "Gratuït i de codi obert, per a macOS Sonoma i posteriors. La primera obertura demana una línia al Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">com ↓</button>",
+ "page.10": "Gratuït i de codi obert, per a macOS Sonoma i posteriors. La primera obertura demana una línia al Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">com</button>",
  "firstopen.1": "Obrir-lo per primera vegada",
  "firstopen.3": "Arrossega Featherview a Aplicacions i enganxa això al Terminal una sola vegada. Funciona amb qualsevol compte, sigui d’administrador o no.",
  "firstopen.5": "Ets administrador? Configuració del Sistema › Privacitat i seguretat › Obre igualment també serveix.",

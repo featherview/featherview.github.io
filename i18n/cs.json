@@ -9,7 +9,7 @@
  "page.8": "Dvakrát klikni na fotku, stiskni →. Náhled zůstane u té jediné; Featherview projde celou složku, zhruba 20 ms na fotku. Bezplatný open source prohlížeč obrázků pro Mac: nepovedené šmik do koše, povedené dávkově převeď.",
  "download": "Stáhnout <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Sleduj na GitHubu",
- "page.10": "Zdarma a open source, pro macOS Sonoma a novější. První otevření chce jeden řádek v Terminálu:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">jak ↓</button>",
+ "page.10": "Zdarma a open source, pro macOS Sonoma a novější. První otevření chce jeden řádek v Terminálu:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">jak</button>",
  "firstopen.1": "První otevření",
  "firstopen.3": "Přetáhni Featherview do Aplikací a pak jednou vlož tohle do Terminálu. Funguje na každém účtu, správcovském i jiném.",
  "firstopen.5": "Správce? Funguje i Nastavení systému › Soukromí a zabezpečení › Přesto otevřít.",

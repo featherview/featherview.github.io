@@ -9,7 +9,7 @@
  "page.8": "Double-clique sur une photo, appuie sur →. Aperçu reste sur cette seule photo ; Featherview parcourt tout le dossier, environ 20 ms par photo. Une visionneuse d’images gratuite et open source pour Mac : écarte les ratés, convertis les bonnes par lot.",
  "download": "Télécharger <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Suivre sur GitHub",
- "page.10": "Gratuit et open source, pour macOS Sonoma ou version ultérieure. La première ouverture demande une ligne dans le Terminal :\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">comment ↓</button>",
+ "page.10": "Gratuit et open source, pour macOS Sonoma ou version ultérieure. La première ouverture demande une ligne dans le Terminal :\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">comment</button>",
  "firstopen.1": "Première ouverture",
  "firstopen.3": "Glisse Featherview dans Applications, puis colle ceci une fois dans le Terminal. Ça marche avec n’importe quel compte, administrateur ou non.",
  "firstopen.5": "Administrateur ? Réglages Système › Confidentialité et sécurité › Ouvrir quand même marche aussi.",

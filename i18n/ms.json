@@ -9,7 +9,7 @@
  "page.8": "Klik dua kali pada foto, tekan →. Pratonton kekal pada satu foto itu; Featherview meneroka seluruh folder, kira-kira 20 ms sekeping. Pemapar imej percuma dan sumber terbuka untuk Mac: buang yang tak jadi, tukar foto yang terpilih secara berkelompok.",
  "download": "Muat Turun <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Ikuti di GitHub",
- "page.10": "Percuma dan sumber terbuka, untuk macOS Sonoma dan ke atas. Pembukaan pertama perlukan satu baris Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">cara ↓</button>",
+ "page.10": "Percuma dan sumber terbuka, untuk macOS Sonoma dan ke atas. Pembukaan pertama perlukan satu baris Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">cara</button>",
  "firstopen.1": "Membukanya buat kali pertama",
  "firstopen.3": "Seret Featherview ke folder Aplikasi, kemudian tampal ini ke dalam Terminal sekali sahaja. Ia berfungsi pada mana-mana akaun, pentadbir atau bukan.",
  "firstopen.5": "Pentadbir? Seting Sistem › Privasi &amp; Keselamatan › Buka Juga pun boleh.",

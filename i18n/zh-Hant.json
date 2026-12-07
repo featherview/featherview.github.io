@@ -9,7 +9,7 @@
  "page.8": "對照片連按兩下，按 →。預覽程式只停在那一張；Featherview 會翻遍整個檔案夾，每張約 20 毫秒。免費開源的 Mac 影像檢視器：淘汰廢片，批次轉換精選。",
  "download": "下載 <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "在 GitHub 上追蹤",
- "page.10": "免費開源，支援 macOS Sonoma 以後版本。第一次打開需要在「終端機」輸入一行指令：\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">怎麼做 ↓</button>",
+ "page.10": "免費開源，支援 macOS Sonoma 以後版本。第一次打開需要在「終端機」輸入一行指令：\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">怎麼做</button>",
  "firstopen.1": "第一次打開",
  "firstopen.3": "把 Featherview 拖進「應用程式」，再把這行貼到「終端機」執行一次。任何帳號都適用，管理者與否皆可。",
  "firstopen.5": "是管理者？「系統設定」›「隱私權與安全性」›「強制打開」也行。",

@@ -9,7 +9,7 @@
  "page.8": "Foto doppelklicken, → drücken. Vorschau bleibt bei dem einen Foto; Featherview geht den ganzen Ordner durch, etwa 20 ms pro Foto. Ein kostenloser, quelloffener Bildbetrachter für den Mac: Ausschuss fliegt in den Papierkorb, die Guten gehen in die Stapelverarbeitung.",
  "download": "<span data-keep=\"\" id=\"dlv\" translate=\"no\"></span> herunterladen",
  "page.9": "Auf GitHub folgen",
- "page.10": "Kostenlos und quelloffen, für macOS Sonoma und neuer. Beim ersten Öffnen braucht es eine Zeile im Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">so geht’s ↓</button>",
+ "page.10": "Kostenlos und quelloffen, für macOS Sonoma und neuer. Beim ersten Öffnen braucht es eine Zeile im Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">so geht’s</button>",
  "firstopen.1": "Das erste Öffnen",
  "firstopen.3": "Zieh Featherview in „Programme“ und füge dann einmal das hier ins Terminal ein. Funktioniert mit jedem Benutzerkonto, ob Administrator oder nicht.",
  "firstopen.5": "Administrator? Systemeinstellungen › Datenschutz &amp; Sicherheit › Dennoch öffnen geht auch.",

@@ -9,7 +9,7 @@
  "page.8": "انقر مرتين على صورة، واضغط ⁦→⁩. «المعاينة» تبقى عند تلك الصورة وحدها، أما Featherview فيتنقّل في المجلد كله، بنحو 20 ملّي ثانية للصورة. عارض صور مجاني ومفتوح المصدر لنظام Mac: تخلّص من الصور المرفوضة، وحوّل المختارة دفعةً واحدة.",
  "download": "تنزيل <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "تابعنا على GitHub",
- "page.10": "مجاني ومفتوح المصدر، لنظام macOS Sonoma وما بعده. أول فتح يحتاج سطرًا واحدًا في Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">كيف ⁦↓⁩</button>",
+ "page.10": "مجاني ومفتوح المصدر، لنظام macOS Sonoma وما بعده. أول فتح يحتاج سطرًا واحدًا في Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">كيف</button>",
  "firstopen.1": "فتح التطبيق أول مرة",
  "firstopen.3": "اسحب Featherview إلى مجلد «التطبيقات»، ثم الصق هذا السطر في «الوحدة الطرفية» مرة واحدة. يعمل مع أي حساب، سواء كان حساب مسؤول أم لا.",
  "firstopen.5": "هل تستخدم حساب مسؤول؟ يمكنك أيضًا اختيار: إعدادات النظام › الخصوصية والأمن › فتح على أي حال.",

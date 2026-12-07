@@ -9,7 +9,7 @@
  "page.8": "Klik dua kali sebuah foto, tekan →. Pratinjau diam di satu foto itu; Featherview menelusuri seluruh folder, sekitar 20 md per foto. Penampil gambar gratis dan open source untuk Mac: buang yang jelek, konversi batch yang layak simpan.",
  "download": "Unduh <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Ikuti di GitHub",
- "page.10": "Gratis dan open source, untuk macOS Sonoma dan yang lebih baru. Pembukaan pertama butuh satu baris Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">caranya ↓</button>",
+ "page.10": "Gratis dan open source, untuk macOS Sonoma dan yang lebih baru. Pembukaan pertama butuh satu baris Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">caranya</button>",
  "firstopen.1": "Membukanya pertama kali",
  "firstopen.3": "Seret Featherview ke Aplikasi, lalu tempel ini ke Terminal sekali saja. Berlaku di akun mana pun, administrator atau bukan.",
  "firstopen.5": "Administrator? Pengaturan Sistem › Privasi &amp; Keamanan › Tetap Buka juga bisa.",

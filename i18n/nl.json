@@ -9,7 +9,7 @@
  "page.8": "Dubbelklik op een foto, druk op →. Voorvertoning blijft bij die ene foto; Featherview loopt de hele map door, zo’n 20 ms per foto. Een gratis, open-source afbeeldingsviewer voor de Mac: gooi de missers weg, converteer de beste in één keer.",
  "download": "Download <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Volg op GitHub",
- "page.10": "Gratis en open source, voor macOS Sonoma en nieuwer. De eerste keer openen vraagt één regel in Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">hoe ↓</button>",
+ "page.10": "Gratis en open source, voor macOS Sonoma en nieuwer. De eerste keer openen vraagt één regel in Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">hoe</button>",
  "firstopen.1": "De eerste keer openen",
  "firstopen.3": "Sleep Featherview naar Programma’s en plak dit één keer in Terminal. Werkt op elk account, beheerder of niet.",
  "firstopen.5": "Beheerder? Systeeminstellingen › Privacy en beveiliging › Open toch werkt ook.",

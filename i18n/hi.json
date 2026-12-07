@@ -9,7 +9,7 @@
  "page.8": "फ़ोटो पर डबल-क्लिक करें, → दबाएँ। Preview उसी एक फ़ोटो पर अटका रहता है; Featherview पूरे फ़ोल्डर की फ़ोटो एक-एक करके दिखाता है, हर फ़ोटो लगभग 20 ms में। Mac के लिए मुफ़्त, ओपन-सोर्स छवि व्यूअर: रद्दी फ़ोटो बाहर फेंकें, पसंद की फ़ोटो एक साथ कन्वर्ट करें।",
  "download": "डाउनलोड करें <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "GitHub पर फ़ॉलो करें",
- "page.10": "मुफ़्त और ओपन सोर्स, macOS Sonoma और उसके बाद के लिए। पहली बार खोलने पर Terminal की एक लाइन चाहिए:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">कैसे ↓</button>",
+ "page.10": "मुफ़्त और ओपन सोर्स, macOS Sonoma और उसके बाद के लिए। पहली बार खोलने पर Terminal की एक लाइन चाहिए:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">कैसे</button>",
  "firstopen.1": "पहली बार खोलना",
  "firstopen.3": "Featherview को Applications में खींचें, फिर यह लाइन एक बार Terminal में पेस्ट करें। यह हर अकाउंट पर चलती है, एडमिन हो या नहीं।",
  "firstopen.5": "एडमिन हैं? यह तरीका भी काम करता है: सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › फिर भी खोलें।",

@@ -146,13 +146,23 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
   .btn small { font-weight:500; opacity:.7; }
   a.btn:hover { border-color:var(--muted); }
   .howto { padding:0; border:0; background:none; font:inherit; color:var(--warm); text-decoration:underline; cursor:pointer; }
-  .first { margin:20px auto 0; max-width:640px; text-align:start; padding:20px 22px; border-radius:16px; background:var(--surface);
-    border:1px solid var(--line); display:flex; flex-direction:column; gap:12px; font-size:14px; line-height:1.55; color:var(--muted); }
-  .first[hidden] { display:none; }
-  .first-head { display:flex; align-items:center; gap:12px; }
-  .first h2 { margin:0; flex:1; font-size:17px; font-weight:600; color:var(--fg); }
-  .first p { margin:0; }
-  .first hr { width:100%; border:0; border-top:1px solid var(--line); margin:2px 0; }
+  .first { width:min(560px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; margin:auto; padding:28px; border-radius:22px;
+    background:var(--bg); border:1px solid var(--line); box-shadow:var(--shadow); color:var(--muted); font-size:14px; line-height:1.55; text-align:start; }
+  .first[open] { display:flex; flex-direction:column; gap:14px; animation:first-in .22s cubic-bezier(.2,.8,.2,1); }
+  .first::backdrop { background:rgba(0,0,0,.45); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); animation:first-fade .22s ease; }
+  @keyframes first-in { from { opacity:0; transform:translateY(12px) scale(.98); } }
+  @keyframes first-fade { from { opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .first[open], .first::backdrop { animation:none; } }
+  .first-head { display:flex; align-items:center; gap:14px; margin-bottom:4px; }
+  .first-head .app { width:44px; height:44px; flex:none; filter:drop-shadow(0 6px 14px color-mix(in srgb, var(--f2) 30%, transparent)); }
+  .first h2 { margin:0; flex:1; font-size:19px; line-height:1.3; font-weight:650; color:var(--fg); text-wrap:balance; }
+  .first p { margin:0; text-align:start; }
+  .first .tabs { display:flex; gap:2px; padding:3px; border-radius:11px; background:var(--key); border:1px solid var(--keyline); }
+  .first .tabs button { flex:1; padding:7px 12px; border:0; border-radius:8px; background:none; font:inherit; font-weight:600; color:var(--muted); cursor:pointer; }
+  .first .tabs [aria-selected="true"] { background:var(--surface); color:var(--fg); box-shadow:0 1px 2px rgba(0,0,0,.18), inset 0 0 0 1px var(--line); }
+  .first [role="tabpanel"] { display:flex; flex-direction:column; gap:10px; }
+  .first [role="tabpanel"][hidden] { display:none; }
+  .first .note { font-size:13px; }
   .x { width:32px; height:32px; flex:none; border-radius:8px; border:1px solid var(--keyline); background:var(--key); color:var(--muted);
     display:grid; place-items:center; cursor:pointer; }
   .copy { display:flex; align-items:center; gap:10px; width:100%; padding:10px 14px; border-radius:10px; background:var(--key);
@@ -162,7 +172,7 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
   .copy svg { flex:none; color:var(--muted); }
   .copy .ok, .copy.done .idle { display:none; }
   .copy.done .ok { display:block; color:var(--warm); }
-  .ask { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:4px; padding:14px 16px; border-radius:12px; color:var(--fg);
+  .ask { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:6px; padding:16px 18px; border-radius:12px; color:var(--fg);
     background:color-mix(in srgb, var(--warm) 9%, transparent); border:1px solid color-mix(in srgb, var(--warm) 35%, transparent); }
   .ask p { flex:1 1 320px; }
   .ask .btn { padding:9px 16px; font-size:14px; }
@@ -566,32 +576,40 @@ const T=(s,v)=>{let r=window.fvDict&&fvDict[s]||s;return v?r.replace(/\{(\w+)\}/
       <a data-i18n="page.9" class="btn" href="https://github.com/featherview/featherview">Follow on GitHub</a>
     </div>
     <p data-i18n="page.10" class="cta-note" id="firstnote">Free and open source, for macOS Sonoma and later. First open needs one Terminal line:
-      <button type="button" class="howto" id="howto" aria-expanded="false" aria-controls="firstopen">how&nbsp;↓</button></p>
-    <section class="first" id="firstopen" aria-labelledby="firsthead" hidden>
+      <button type="button" class="howto" id="howto" aria-haspopup="dialog">how</button></p>
+    <dialog class="first" id="firstopen" aria-labelledby="firsthead">
       <div class="first-head">
+        <svg class="app" aria-hidden="true"><use href="#icon"/></svg>
         <h2 data-i18n="firstopen.1" id="firsthead">Opening it the first time</h2>
         <button data-i18n-attr="firstopen.2" type="button" class="x" id="firstclose" aria-label="Close"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
       </div>
-      <p data-i18n="firstopen.3">Drag Featherview to Applications, then paste this into Terminal once. It works on any account, administrator or not.</p>
-      <button data-i18n-attr="firstopen.4" type="button" class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Featherview.app" aria-label="Copy the Terminal line">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-term" aria-controls="pane-term" aria-selected="true" translate="no">Terminal</button>
+        <button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="false" tabindex="-1" translate="no">Homebrew</button>
+      </div>
+      <div role="tabpanel" id="pane-term" aria-labelledby="tab-term">
+        <p data-i18n="firstopen.3">Drag Featherview to Applications, then paste this into Terminal once. It works on any account, administrator or not.</p>
+        <button data-i18n-attr="firstopen.4" type="button" class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Featherview.app" aria-label="Copy the Terminal line">
         <code>xattr -dr com.apple.quarantine /Applications/Featherview.app</code>
         <svg class="idle" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg>
         <svg class="ok" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>
       </button>
-      <p data-i18n="firstopen.5">Administrator? System Settings › Privacy &amp; Security › Open Anyway works too.</p>
-      <hr>
-      <p data-i18n="firstopen.6">Or install with Homebrew, which opens it straight away:</p>
-      <button data-i18n-attr="firstopen.7" type="button" class="copy" data-copy="brew install --cask featherview/tap/featherview" aria-label="Copy the Homebrew command">
+        <p class="note" data-i18n="firstopen.5">Administrator? System Settings › Privacy &amp; Security › Open Anyway works too.</p>
+      </div>
+      <div role="tabpanel" id="pane-brew" aria-labelledby="tab-brew" hidden>
+        <p data-i18n="firstopen.6">Or install with Homebrew, which opens it straight away:</p>
+        <button data-i18n-attr="firstopen.7" type="button" class="copy" data-copy="brew install --cask featherview/tap/featherview" aria-label="Copy the Homebrew command">
         <code>brew install --cask featherview/tap/featherview</code>
         <svg class="idle" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg>
         <svg class="ok" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>
       </button>
+      </div>
       <div class="ask">
         <p data-i18n="firstopen.8">Why the extra step? Featherview is made in my spare time and given away for free. For macOS to open it straight away, Apple has to notarize it, and that costs 99&nbsp;€ / $99 every year. So far <span data-keep>0</span> of 99 are covered. If Featherview turns out useful to you, a contribution towards that fee would mean a lot, even $5 once, and when the fee is paid this step goes away for everyone. Thank you for trying it either way.</p>
         <a data-i18n="firstopen.9" class="btn" href="https://github.com/sponsors/mynetx">Help pay the fee</a>
         <p data-i18n="firstopen.10" class="co">For companies: pay the year in one go and, once we have agreed by mail, your logo and link appear in Featherview's About window, on this page and in every release's notes for a year. Logo and link only: no code, SDK or tracking ever goes into the app. <a href="https://github.com/sponsors/mynetx?frequency=one-time">Sponsor the notarization</a></p>
       </div>
-    </section>
+    </dialog>
 
     <div class="demo">
       <div class="stage">
@@ -1122,6 +1140,7 @@ let visible = true;
 new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(win);
 document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ($("firstopen").open) return; // the first-open dialog keeps its keys
   const kk = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   kpos = kk === konami[kpos] ? kpos + 1 : kk === "ArrowUp" ? (kpos === 2 ? 2 : 1) : 0; // ↑↑↑ still counts as the start
   if (kpos === konami.length) { kpos = 0; toast(T("Cheat code accepted. It was already this fast."), 2600); return; }
@@ -1152,13 +1171,19 @@ $("jump").addEventListener("click", () => {
 
 // First-open help: opens after Download (the download goes on) or from "how ↓"; the note's line stays for when it's closed.
 function firstOpen(show, heading) {
-  $("firstopen").hidden = !show; $("firstnote").hidden = show; $("howto").setAttribute("aria-expanded", show);
+  const d = $("firstopen");
+  if (!show) return d.close();
   if (heading) $("firsthead").textContent = heading;
-  if (show) $("firstopen").querySelector(".copy").focus({ preventScroll: true }); else $("howto").focus();
+  d.showModal(); d.querySelector("[role=tabpanel]:not([hidden]) .copy").focus();
 }
 $("dl").addEventListener("click", () => firstOpen(true, T("Downloading. Before you open it the first time:")));
 $("howto").addEventListener("click", () => firstOpen(true, T("Opening it the first time")));
 $("firstclose").addEventListener("click", () => firstOpen(false));
+$("firstopen").addEventListener("click", e => { if (e.target === e.currentTarget) firstOpen(false); }); // a click on the backdrop
+const tabs = [...document.querySelectorAll('.first [role="tab"]')];
+const pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; }); t.focus(); };
+tabs.forEach((t, i) => { t.addEventListener("click", () => pick(t)); t.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); pick(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]); } }); });
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); } catch { getSelection().selectAllChildren(b.querySelector("code")); return; }
   b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 2000);

@@ -9,7 +9,7 @@
  "page.8": "Kaksoisnapsauta kuvaa, paina →. Esikatselu pysyy siinä yhdessä kuvassa; Featherview kulkee läpi koko kansion, noin 20 ms kuvaa kohti. Ilmainen, avoimen lähdekoodin kuvankatselin Macille: heitä huonot menemään, muunna parhaat kerralla.",
  "download": "Lataa <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Seuraa GitHubissa",
- "page.10": "Ilmainen ja avoimen lähdekoodin, macOS Sonomalle ja uudemmille. Ensimmäinen avaus vaatii yhden rivin Päätteessä:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">miten ↓</button>",
+ "page.10": "Ilmainen ja avoimen lähdekoodin, macOS Sonomalle ja uudemmille. Ensimmäinen avaus vaatii yhden rivin Päätteessä:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">miten</button>",
  "firstopen.1": "Ensimmäinen avaus",
  "firstopen.3": "Vedä Featherview Ohjelmat-kansioon ja liitä tämä kerran Päätteeseen. Toimii millä tahansa tilillä riippumatta siitä, onko tilillä ylläpitäjän oikeudet.",
  "firstopen.5": "Ylläpitäjä? Myös Järjestelmäasetukset › Tietosuoja ja suojaus › Avaa silti käy.",

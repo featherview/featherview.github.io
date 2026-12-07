@@ -9,7 +9,7 @@
  "page.8": "Nhấp đúp vào một ảnh, nhấn →. Xem trước chỉ ở lại đúng tấm đó; Featherview đi hết cả thư mục, khoảng 20 ms một ảnh. Trình xem ảnh miễn phí, mã nguồn mở cho Mac: loại ảnh dở, chuyển đổi hàng loạt ảnh đáng giữ.",
  "download": "Tải về <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Theo dõi trên GitHub",
- "page.10": "Miễn phí và mã nguồn mở, cho macOS Sonoma trở lên. Lần mở đầu tiên cần một dòng lệnh Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">cách làm ↓</button>",
+ "page.10": "Miễn phí và mã nguồn mở, cho macOS Sonoma trở lên. Lần mở đầu tiên cần một dòng lệnh Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">cách làm</button>",
  "firstopen.1": "Mở lần đầu tiên",
  "firstopen.3": "Kéo Featherview vào thư mục Ứng dụng, rồi dán dòng này vào Terminal một lần. Tài khoản nào cũng được, quản trị viên hay không.",
  "firstopen.5": "Là quản trị viên? Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật › Vẫn mở cũng được.",

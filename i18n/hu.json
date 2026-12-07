@@ -9,7 +9,7 @@
  "page.8": "Kattints duplán egy fotóra, nyomd meg a →-t. A Megtekintő annál az egy fotónál marad; a Featherview végigmegy az egész mappán, fotónként kb. 20 ms alatt. Ingyenes, nyílt forráskódú képnézegető Macre: dobd ki a selejtet, konvertáld kötegelten a befutókat.",
  "download": "Letöltés <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Kövess a GitHubon",
- "page.10": "Ingyenes és nyílt forráskódú, macOS Sonoma vagy újabb rendszerre. Az első megnyitáshoz egy Terminál-sor kell:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">hogyan ↓</button>",
+ "page.10": "Ingyenes és nyílt forráskódú, macOS Sonoma vagy újabb rendszerre. Az első megnyitáshoz egy Terminál-sor kell:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">hogyan</button>",
  "firstopen.1": "Az első megnyitás",
  "firstopen.3": "Húzd a Featherview-t az Alkalmazások mappába, aztán illeszd be ezt egyszer a Terminálba. Rendszergazdai és normál felhasználói fiókkal is működik.",
  "firstopen.5": "Rendszergazda vagy? A Rendszerbeállítások › Adatvédelem és biztonság › Megnyitás mindenképp is megteszi.",

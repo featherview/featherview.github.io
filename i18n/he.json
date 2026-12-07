@@ -9,7 +9,7 @@
  "page.8": "לחיצה כפולה על תמונה, ואז ⁦→⁩. ב״תצוגה מקדימה״ נשארים באותה תמונה; ב-Featherview עוברים על כל התיקייה, בערך 20 מ״ש לתמונה. מציג תמונות חינמי ובקוד פתוח ל-Mac: זורקים את הפסולות, ממירים באצווה את הנבחרות.",
  "download": "הורדה <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "לעקוב אחרינו ב-GitHub",
- "page.10": "חינמי ובקוד פתוח, ל-macOS Sonoma ואילך. בפתיחה הראשונה צריך שורה אחת ב-Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">איך ⁦↓⁩</button>",
+ "page.10": "חינמי ובקוד פתוח, ל-macOS Sonoma ואילך. בפתיחה הראשונה צריך שורה אחת ב-Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">איך</button>",
  "firstopen.1": "הפתיחה הראשונה",
  "firstopen.3": "גררו את Featherview אל תיקיית ״יישומים״, ואז הדביקו את השורה הזאת ב״המסוף״ פעם אחת. זה עובד בכל חשבון, מנהל מערכת או לא.",
  "firstopen.5": "מנהלי מערכת: אפשר גם דרך ״הגדרות המערכת״ › ״פרטיות ואבטחה״ › ״פתיחה בכל זאת״.",

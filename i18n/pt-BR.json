@@ -9,7 +9,7 @@
  "page.8": "Dê dois cliques numa foto, aperte →. O Pré-Visualização fica parado nessa foto; o Featherview percorre a pasta inteira, cerca de 20 ms por foto. Um visualizador de imagens grátis e de código aberto para o Mac: descarte as ruins, converta as boas em lote.",
  "download": "Baixar <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Siga no GitHub",
- "page.10": "Grátis e de código aberto, para macOS Sonoma e versões posteriores. Na primeira abertura, uma linha no Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">como ↓</button>",
+ "page.10": "Grátis e de código aberto, para macOS Sonoma e versões posteriores. Na primeira abertura, uma linha no Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">como</button>",
  "firstopen.1": "Abrindo pela primeira vez",
  "firstopen.3": "Arraste o Featherview para Aplicativos e cole isto no Terminal uma única vez. Funciona em qualquer conta, de administrador ou não.",
  "firstopen.5": "É administrador? Ajustes do Sistema › Privacidade e Segurança › Abrir Mesmo Assim também funciona.",

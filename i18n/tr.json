@@ -9,7 +9,7 @@
  "page.8": "Bir fotoğrafa çift tıkla, → tuşuna bas. Önizleme o tek fotoğrafta kalır; Featherview tüm klasörü gezer, fotoğraf başına yaklaşık 20 ms. Mac için ücretsiz, açık kaynaklı bir resim görüntüleyici: kötü kareleri ele, seçtiklerini toplu dönüştür.",
  "download": "İndir <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "GitHub’da Takip Et",
- "page.10": "Ücretsiz ve açık kaynak, macOS Sonoma ve sonrası için. İlk açılışta tek bir Terminal satırı gerekir:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">nasıl ↓</button>",
+ "page.10": "Ücretsiz ve açık kaynak, macOS Sonoma ve sonrası için. İlk açılışta tek bir Terminal satırı gerekir:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">nasıl</button>",
  "firstopen.1": "İlk kez açarken",
  "firstopen.3": "Featherview’u Uygulamalar’a sürükle, sonra bunu bir kez Terminal’e yapıştır. Yönetici olsun olmasın her hesapta çalışır.",
  "firstopen.5": "Yöneticiysen: Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç da işini görür.",

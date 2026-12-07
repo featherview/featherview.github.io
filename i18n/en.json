@@ -9,7 +9,7 @@
  "page.8": "Double-click a photo, press →. Preview stays on that one photo; Featherview goes through the whole folder, about 20 ms a photo. A free, open-source image viewer for the Mac: toss the rejects, batch-convert the keepers.",
  "download": "Download <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Follow on GitHub",
- "page.10": "Free and open source, for macOS Sonoma and later. First open needs one Terminal line:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">how ↓</button>",
+ "page.10": "Free and open source, for macOS Sonoma and later. First open needs one Terminal line:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">how</button>",
  "firstopen.1": "Opening it the first time",
  "firstopen.3": "Drag Featherview to Applications, then paste this into Terminal once. It works on any account, administrator or not.",
  "firstopen.5": "Administrator? System Settings › Privacy &amp; Security › Open Anyway works too.",

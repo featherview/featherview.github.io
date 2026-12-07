@@ -9,7 +9,7 @@
  "page.8": "Doppio clic su una foto, premi →. Anteprima resta su quell’unica foto; Featherview scorre l’intera cartella, circa 20 ms a foto. Un visualizzatore di immagini gratuito e open source per Mac: scarta le foto da buttare, converti in batch quelle da tenere.",
  "download": "Scarica <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Seguici su GitHub",
- "page.10": "Gratuito e open source, per macOS Sonoma e successivi. Al primo avvio serve una riga di Terminale:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">come ↓</button>",
+ "page.10": "Gratuito e open source, per macOS Sonoma e successivi. Al primo avvio serve una riga di Terminale:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">come</button>",
  "firstopen.1": "Aprirlo la prima volta",
  "firstopen.3": "Trascina Featherview in Applicazioni, poi incolla questa riga in Terminale, una volta sola. Funziona con qualsiasi account, amministratore o no.",
  "firstopen.5": "Amministratore? Funziona anche Impostazioni di Sistema › Privacy e sicurezza › Apri comunque.",

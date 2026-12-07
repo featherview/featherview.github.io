@@ -9,7 +9,7 @@
  "page.8": "写真をダブルクリックして、→を押す。プレビューはその1枚から動きませんが、Featherviewはフォルダ全体を、1枚あたり約20msでめくります。Mac用の無料オープンソース画像ビューア。ボツはポイ、ベストショットは一括変換。",
  "download": "ダウンロード <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "GitHubでフォロー",
- "page.10": "無料のオープンソース、macOS Sonoma以降に対応。初回の起動にはターミナルのコマンドが1行だけ必要です：\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">やり方 ↓</button>",
+ "page.10": "無料のオープンソース、macOS Sonoma以降に対応。初回の起動にはターミナルのコマンドが1行だけ必要です：\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">やり方</button>",
  "firstopen.1": "初めて開くとき",
  "firstopen.3": "Featherviewを「アプリケーション」にドラッグして、次の1行をターミナルにペーストするだけ。管理者でなくても、どのアカウントでも使えます。",
  "firstopen.5": "管理者なら、システム設定 › プライバシーとセキュリティ › 「このまま開く」でもOKです。",

@@ -9,7 +9,7 @@
  "page.8": "Dublu-clic pe o poză, apoi →. Previzualizare rămâne la poza aceea; Featherview trece prin tot dosarul, în vreo 20 ms pe poză. Un vizualizator de imagini gratuit și open-source pentru Mac: aruncă ce nu merită, convertește în lot ce păstrezi.",
  "download": "Descarcă <span data-keep=\"\" id=\"dlv\" translate=\"no\"></span>",
  "page.9": "Urmărește pe GitHub",
- "page.10": "Gratuit și open source, pentru macOS Sonoma și mai nou. La prima deschidere ai nevoie de o linie în Terminal:\n      <button aria-controls=\"firstopen\" aria-expanded=\"false\" class=\"howto\" id=\"howto\" type=\"button\">cum ↓</button>",
+ "page.10": "Gratuit și open source, pentru macOS Sonoma și mai nou. La prima deschidere ai nevoie de o linie în Terminal:\n      <button aria-haspopup=\"dialog\" class=\"howto\" id=\"howto\" type=\"button\">cum</button>",
  "firstopen.1": "Prima deschidere",
  "firstopen.3": "Trage Featherview în Aplicații, apoi lipește asta o singură dată în Terminal. Merge pe orice cont, de administrator sau nu.",
  "firstopen.5": "Administrator? Merge și Configurări sistem › Intimitate și securitate › Deschide oricum.",
