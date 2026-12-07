@@ -82,6 +82,7 @@ const T = (s, vars) => {
 };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title data-i18n="head.1">Featherview — free, open-source image viewer for Mac</title>
 <meta data-i18n-attr="head.2" name="description" content="Featherview is a free, open-source image viewer for Mac and an independent alternative to IrfanView. Flip through a folder with the arrow keys, open WebP, JPEG XL, HEIC, RAW and PSD files, and batch-convert.">
 <link rel="canonical" href="https://featherview.mynetx.net/">
@@ -112,6 +113,8 @@ const T = (s, vars) => {
 </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there IrfanView for Mac?","acceptedAnswer":{"@type":"Answer","text":"No, it runs on Windows only. Featherview is an independent Mac alternative in the same spirit: open one picture and the arrow keys take you through the folder, R and L rotate, and batch conversion handles the rest. Most of the single keys are the same, so your fingers already know them. It isn’t affiliated with IrfanView."}},{"@type":"Question","name":"How do I open a PSD without Photoshop?","acceptedAnswer":{"@type":"Answer","text":"Double-click it in Featherview. Layered PSD and PSB files show flattened, even 4.6 GB ones, and Finder shows thumbnails of GIMP and Procreate files too."}},{"@type":"Question","name":"Can I view WebP and JPEG XL on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes, and save to them too: WebP, JPEG XL, AVIF and HEIC, plus older formats macOS no longer opens, with Quick Look previews in Finder."}},{"@type":"Question","name":"Can I flip through a folder like on Windows?","acceptedAnswer":{"@type":"Answer","text":"That’s the point. Open one photo, then → and ← step through the whole folder. Delete moves a reject to the Trash."}},{"@type":"Question","name":"Can it batch convert and resize?","acceptedAnswer":{"@type":"Answer","text":"Yes: HEIC to JPEG, PNG to WebP, resize, rename, crop and watermark a whole shoot, with a live preview. It never overwrites a file."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open source under the MIT licence, no ads, no account, no paid tier. It updates itself, and runs on Apple Silicon and Intel Macs with macOS 14 or later."}}]}</script>
 <style>
+/* iOS Safari: quick taps on the demo's keys don't zoom (pinch still does); text keeps its size in landscape */
+html { touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   :root { accent-color:var(--accent); caret-color:var(--accent); }
   ::selection { background:color-mix(in srgb, var(--accent) 34%, transparent); color:var(--fg); }
   :focus-visible { outline-color:var(--accent); }
