@@ -4,6 +4,17 @@
     <title>Featherview</title>
     <link>https://featherview.mynetx.net/</link>
     <item>
+      <title>Featherview 0.14.1</title>
+      <pubDate>Wed, 09 Dec 2026 10:13:21 +0000</pubDate>
+      <sparkle:version>11</sparkle:version>
+      <sparkle:shortVersionString>0.14.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <link>https://github.com/featherview/featherview/releases/tag/v0.14.1</link>
+      <description><![CDATA[<ul><li>Fixed: a damaged JPEG XR file could crash Featherview, also in Finder thumbnails and Quick Look previews (advisory GHSA-q62j-h5pj-6328: https://github.com/mircomir/jxrlib/security/advisories/GHSA-q62j-h5pj-6328).</li><li>iPhone photos open about twice as fast, and HDR iPhone photos about four times as fast.</li><li>Raw files from Fujifilm, Sony, Panasonic, Olympus, Leica and Hasselblad open faster and use a third of the memory.</li><li>TIFFs from old scanners now open.</li><li>Featherview now speaks Pidgin, its 31st language.</li><li>Translations corrected in all languages, including Apple's own terms for Trash, Rotate, Rating and Zoom to Fit.</li><li>Plus smaller fixes, among them All Metadata keeping a group's header in view and showing unusual exposure times as seconds.</li><li>Still not notarized: Apple charges $99 a year for that. Even $5 once helps: github.com/sponsors/mynetx. Then the first-open step and the Photos question after each update go away.</li></ul>]]></description>
+      <enclosure url="https://github.com/featherview/featherview/releases/download/v0.14.1/Featherview-0.14.1.dmg"
+                 sparkle:edSignature="yuXSnlFT+klls3GKndb9DO/EetZ/T5NHP3Smt4W2DbELoSjqHFWuzgo+MSdFTPZQXzvuJZ3G2zuEfnV5bvQHDg==" length="26013708" type="application/x-apple-diskimage"/>
+    </item>
+    <item>
       <title>Featherview 0.14.0</title>
       <pubDate>Mon, 23 Nov 2026 10:19:25 +0000</pubDate>
       <sparkle:version>10</sparkle:version>
