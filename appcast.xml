@@ -4,6 +4,17 @@
     <title>Featherview</title>
     <link>https://featherview.mynetx.net/</link>
     <item>
+      <title>Featherview 0.15.0</title>
+      <pubDate>Mon, 28 Dec 2026 23:51:24 +0000</pubDate>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>0.15.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <link>https://github.com/featherview/featherview/releases/tag/v0.15.0</link>
+      <description><![CDATA[<ul><li>Security fixes: the bundled JPEG XL, JPEG XR and automatic update components are now up to date.</li><li>Move to Folder, Copy to Folder and the folder chooser now fit small windows, with scrolling rows.</li><li>Their text stays readable over any picture, and key hints are no longer cut off.</li><li>Notarized releases are on the way; then the first-open step and the Photos question after each update go away. George Saadé sponsors the first year of the Apple fee, thank you! Even $5 once helps with the years after: github.com/sponsors/mynetx.</li></ul>]]></description>
+      <enclosure url="https://github.com/featherview/featherview/releases/download/v0.15.0/Featherview-0.15.0.dmg"
+                 sparkle:edSignature="Y78FrVWXd6wu21H+8kgoNrV/nU/Ia85ha5sjN3prRFijwJtfNwo9RniGUrTgq7C6MKPFWDESlvRYEUea91QrCA==" length="26192996" type="application/x-apple-diskimage"/>
+    </item>
+    <item>
       <title>Featherview 0.14.1</title>
       <pubDate>Wed, 09 Dec 2026 10:13:21 +0000</pubDate>
       <sparkle:version>11</sparkle:version>
