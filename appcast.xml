@@ -4,6 +4,17 @@
     <title>Featherview</title>
     <link>https://featherview.mynetx.net/</link>
     <item>
+      <title>Featherview 0.16.0</title>
+      <pubDate>Fri, 01 Jan 2027 23:07:38 +0000</pubDate>
+      <sparkle:version>13</sparkle:version>
+      <sparkle:shortVersionString>0.16.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <link>https://github.com/featherview/featherview/releases/tag/v0.16.0</link>
+      <description><![CDATA[<ul><li>Featherview now opens like any other app: no Terminal line and no Open Anyway after downloading.</li><li>After this update, Open from Photos users may be asked about the library once more, then never again.</li><li>New View › Enlarge Small Images to Fit fills the window; selected-row counts and tags are easier to read.</li><li>Signed and notarized by Apple. George Saadé sponsors the first year of the Apple fee, thank you! Even $5 once helps with the years after: github.com/sponsors/mynetx.</li></ul>]]></description>
+      <enclosure url="https://github.com/featherview/featherview/releases/download/v0.16.0/Featherview-0.16.0.dmg"
+                 sparkle:edSignature="cXSaxEkXh9TGfPu81Id28p9u3apZcf3/v4JHQ72AlkMdk8goZ21m7e3sl/jNxKT1dXUezxVp5+8+ryDiy26LBQ==" length="26016800" type="application/x-apple-diskimage"/>
+    </item>
+    <item>
       <title>Featherview 0.15.0</title>
       <pubDate>Mon, 28 Dec 2026 23:51:24 +0000</pubDate>
       <sparkle:version>12</sparkle:version>
